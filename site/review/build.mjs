@@ -67,7 +67,10 @@ const { tags, counts } = checkTags({ outSite: build, siteDir: site, pages });
 // /install/, points at its file, install.html.
 const pageFile = (p) => {
   const m = /^([^#?]*?)\/?([#?].*)?$/.exec(p);
-  return m[1] && existsSync(join(build, `${m[1]}.html`)) ? `${m[1]}.html${m[2] ?? ""}` : p;
+  if (m[1] && existsSync(join(build, `${m[1]}.html`))) return `${m[1]}.html${m[2] ?? ""}`;
+  // A folder with its own page, such as a drawn map: the artifact serves no folder index.
+  if (m[1] && existsSync(join(build, m[1], "index.html"))) return `${m[1]}/index.html${m[2] ?? ""}`;
+  return p;
 };
 for (const file of files(build)) {
   if (!/\.(html|css)$/.test(file)) continue;
