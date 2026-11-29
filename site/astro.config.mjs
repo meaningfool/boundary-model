@@ -29,7 +29,7 @@ export default defineConfig({
       customCss: [
         "@fontsource-variable/geist",
         "@fontsource-variable/geist-mono",
-        "@fontsource-variable/bricolage-grotesque/standard.css",
+        "@fontsource-variable/bricolage-grotesque",
         "./src/styles/theme.css",
       ],
       components: {
