@@ -72,16 +72,24 @@ const pageFile = (p) => {
   if (m[1] && existsSync(join(build, m[1], "index.html"))) return `${m[1]}/index.html${m[2] ?? ""}`;
   return p;
 };
+// The artifact opens no new tab, so in the review a map opens in the same frame as the site, and
+// gets a link back to page 05. Drawn maps are otherwise self-contained.
+const back = `<a href="../../in-the-wild.html" style="position:fixed;top:12px;right:14px;z-index:10;padding:6px 11px;border:1px solid #dbd1c1;border-radius:8px;background:#fbf8f2;color:#1f1e1a;font:500 13px/1.3 system-ui,sans-serif;text-decoration:none">← In the wild</a>`;
 for (const file of files(build)) {
   if (!/\.(html|css)$/.test(file)) continue;
-  if (file.includes(`${sep}maps${sep}`)) continue; // drawn maps are self-contained
+  if (file.includes(`${sep}maps${sep}`)) {
+    if (file.endsWith(".html")) writeFileSync(file, readFileSync(file, "utf8").replace(/<body([^>]*)>/, `<body$1>${back}`));
+    continue;
+  }
   const up = posix(relative(dirname(file), build)) || ".";
   const rel = (p) => `${up}/${p}`;
   let s = readFileSync(file, "utf8");
   s = s
     .replace(/(href|src)="\/"/g, (_, a) => `${a}="${rel("index.html")}"`)
     .replace(/(href|src|content)="\/(?!\/)([^"]*)"/g, (_, a, p) => `${a}="${rel(a === "href" ? pageFile(p) : p)}"`)
-    .replace(/url\(\/(?!\/)([^)]*)\)/g, (_, p) => `url(${rel(p)})`);
+    .replace(/url\(\/(?!\/)([^)]*)\)/g, (_, p) => `url(${rel(p)})`)
+    .replace(/(<a [^>]*href="[^"]*maps\/[^"]*") target="_blank" rel="noopener"/g, "$1")
+    .replace(/, in a new tab</g, "<");
   writeFileSync(file, s);
 }
 
