@@ -38,7 +38,7 @@ Open each file in a browser. They need no build.
 
 - The value proposition is still to be written. The line under page 01's headline is set from a review comment: "From the idea to the spec: the Boundary model skills provide the agent with a roadmap on what to ask and clarify."
 - Page 01 calls slices increments.
-- `src/assets/codebase.webp` is the first version of the illustration, with speech bubbles but no logos. The version with the agents' logos on the three figures replaces it at the same path; the alt text already describes that version.
+- The woman at the tusk in `src/assets/codebase.webp` may be redrawn in a less awkward pose, by the image model that made it. The picture has no source file, so a change means a new image at the same path.
 - The map pages load IBM Plex Mono and Public Sans from Google Fonts, through the renderer. Using the site's fonts instead means changing `visualize-boundaries`.
 - Which real maps page 05 shows, and which ones are reviewed first.
 - Pi's review was started at the top level, then paused on three questions. Are Pi's seven libraries separate Level 1 providers? The draft says yes, since each is its own npm product. Is Settings a resource, given that `use-boundary-model` asks to check that a resource is not a setting? And is Model response a resource, or the output of the capabilities that produce it?
