@@ -42,11 +42,14 @@ Shoppers reach the Store through two interfaces, on one `boundary`:
 
 ### Capabilities
 
-Across their `boundary`, shoppers have three capabilities:
+Across their `boundary`, shoppers have four capabilities:
 
 - **Browse products**: find products, with their price and stock.
 - **Place order**: buy what is in the cart, and get the order back, confirmed or held for review.
 - **List past orders**: see the orders they placed.
+- **See loyalty balance**: see the points they have earned.
+
+Both interfaces sit on the same `boundary`, but they do not have to offer the same capabilities: only the mobile app offers See loyalty balance.
 
 <Example step="capabilities" />
 
@@ -58,7 +61,14 @@ The capabilities act on three resources:
 - **Order**: links to one or more products, and has a status, a delivery address and other information.
 - **Loyalty balance**: the points a shopper has earned from their orders.
 
-Each `capability` says how it acts on the resources it touches. It `observes` them when it shows their state, `mutates` them when it changes them, `produces` something new from them, or `reacts` when they meet a condition. The link from an order to its products is a `relationship` between two resources.
+Each `capability` says how it acts on the resources it touches, in one of four ways:
+
+- `observes`: it shows their state, as List past orders shows the orders.
+- `mutates`: it changes a resource that already exists, as Place order adds points to the loyalty balance.
+- `produces`: it creates something new. That can be a new resource, as Place order creates an order, or something that is not a resource, such as a PDF of a monthly statement.
+- `reacts`: it acts when a resource meets a condition, for example sending an alert when a product's stock runs low.
+
+The link from an order to its products is a `relationship` between two resources.
 
 <Example step="resources" />
 

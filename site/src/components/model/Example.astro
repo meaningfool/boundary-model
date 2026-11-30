@@ -69,25 +69,37 @@ const consumers = ["Shopper", "Fraud analyst", "Store manager"];
   }
   {
     step === "capabilities" && (
-      <svg class="mid" viewBox="0 0 460 168" role="img" aria-label="Across its boundary, the Shopper can Browse products, Place order and List past orders.">
-        <rect class="box" x="0.5" y="80" width="120" height="44" rx="4" />
-        <text class="k" x="12" y="97">CONSUMER</text>
-        <text class="n" x="12" y="114">Shopper</text>
-        <path class="line" d="M121 102 L170 102" />
-        <line class="bnd" x1="170" y1="56" x2="170" y2="150" />
-        <path class="line" d="M170 102 C202 102 202 77 234 77" />
-        <path class="line" d="M170 102 L234 105" />
-        <path class="line" d="M170 102 C202 102 202 133 234 133" />
-        <rect class="frame" x="210" y="0.5" width="248" height="166" rx="4" />
-        <text class="k" x="226" y="20">PROVIDER</text>
-        <text class="n" x="226" y="40">Store</text>
-        <text class="k" x="236" y="60">CAPABILITIES</text>
-        <rect class="cap" x="234" y="66" width="200" height="22" rx="2" />
-        <text class="s strong" x="244" y="81">Browse products</text>
-        <rect class="cap" x="234" y="94" width="200" height="22" rx="2" />
-        <text class="s strong" x="244" y="109">Place order</text>
-        <rect class="cap" x="234" y="122" width="200" height="22" rx="2" />
-        <text class="s strong" x="244" y="137">List past orders</text>
+      <svg viewBox="0 0 520 200" role="img" aria-label="The Shopper reaches the Store through two interfaces on one boundary. The web shop offers Browse products, Place order and List past orders. The mobile app offers the same three, and See loyalty balance, which only the mobile app offers.">
+        <rect class="box" x="0.5" y="78" width="110" height="44" rx="4" />
+        <text class="k" x="12" y="95">CONSUMER</text>
+        <text class="n" x="12" y="112">Shopper</text>
+        <path class="line" d="M111 100 C130 100 130 70 150 70" />
+        <path class="line" d="M111 100 C130 100 130 130 150 130" />
+        <line class="bnd" x1="150" y1="44" x2="150" y2="156" />
+        <circle class="dot" cx="150" cy="70" r="4.5" />
+        <circle class="dot" cx="150" cy="130" r="4.5" />
+        <text class="s" x="160" y="62">web shop</text>
+        <text class="s" x="160" y="148">mobile app</text>
+        <path class="line" d="M155 70 C210 70 210 79 264 79" />
+        <path class="line" d="M155 130 C210 130 210 79 264 79" />
+        <path class="line" d="M155 70 C210 70 210 107 264 107" />
+        <path class="line" d="M155 130 C210 130 210 107 264 107" />
+        <path class="line" d="M155 70 C210 70 210 135 264 135" />
+        <path class="line" d="M155 130 C210 130 210 135 264 135" />
+        <path class="line" d="M155 130 C210 130 210 163 264 163" />
+        <rect class="frame" x="240" y="0.5" width="278" height="198" rx="4" />
+        <text class="k" x="256" y="20">PROVIDER</text>
+        <text class="n" x="256" y="40">Store</text>
+        <text class="k" x="266" y="58">CAPABILITIES</text>
+        <rect class="cap" x="264" y="68" width="210" height="22" rx="2" />
+        <text class="s strong" x="274" y="83">Browse products</text>
+        <rect class="cap" x="264" y="96" width="210" height="22" rx="2" />
+        <text class="s strong" x="274" y="111">Place order</text>
+        <rect class="cap" x="264" y="124" width="210" height="22" rx="2" />
+        <text class="s strong" x="274" y="139">List past orders</text>
+        <rect class="cap" x="264" y="152" width="210" height="22" rx="2" />
+        <text class="s strong" x="274" y="167">See loyalty balance</text>
+        <text class="r" x="466" y="167" text-anchor="end">mobile app only</text>
       </svg>
     )
   }
@@ -134,7 +146,7 @@ const consumers = ["Shopper", "Fraud analyst", "Store manager"];
   }
   {
     step === "components" && (
-      <svg viewBox="0 0 600 176" role="img" aria-label="Level 2, inside the Store: two components, Storefront, which keeps Product, Order and Loyalty balance, and Payments, which keeps Charge. The web shop and the mobile app only present what Storefront offers: they are interfaces, not components.">
+      <svg viewBox="0 0 600 176" role="img" aria-label="Level 2, inside the Store: two components, Storefront, which keeps Product, Order and Loyalty balance, and Payments, which keeps Charge, with a boundary between them. The web shop and the mobile app only present what Storefront offers: they are interfaces, not components.">
         <text class="kb" x="0" y="12">LEVEL 2 · INSIDE THE STORE</text>
         <rect class="frame" x="0.5" y="24" width="598" height="150" rx="4" />
         <text class="k" x="16" y="44">PROVIDER</text>
@@ -156,7 +168,10 @@ const consumers = ["Shopper", "Fraud analyst", "Store manager"];
         <text class="r" x="246" y="147">Order</text>
         <rect class="box" x="288" y="136" width="94" height="16" rx="2" />
         <text class="r" x="294" y="147">Loyalty balance</text>
-        <path class="line" d="M394 128 L424 128" />
+        <path class="line" d="M394 128 L404 128" />
+        <line class="bnd" x1="409" y1="108" x2="409" y2="148" />
+        <circle class="dot" cx="409" cy="128" r="4" />
+        <path class="line" d="M413 128 L424 128" />
         <rect class="comp" x="424" y="96" width="160" height="64" rx="4" />
         <text class="k" x="436" y="112">COMPONENT</text>
         <text class="n" x="436" y="129">Payments</text>
