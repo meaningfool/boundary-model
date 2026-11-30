@@ -19,7 +19,7 @@ Open each file in a browser. They need no build.
 - Page 02 ends with the Store as its example, in five short steps, each with a small static diagram drawn like the Store figure. It replaced page 05, A walkthrough, which had a live map frame for each step and followed the gift-card change to its issues: a review note folded the walkthrough into page 02, to illustrate the concepts rather than cover the example in full. The gift-card change lives on in page 01's flow.
 - Pages 01 to 04 are moved from `site-draft.html` with their text unchanged, after a check against the 0.2.0 skills and the README's install commands. Two short pieces are new: the prompt that page 01's "Install with your agent" button copies, and the last line of page 03, which points to page 01's flow.
 - Page 05, In the wild, lists the nine draft maps as cards: a still of each map's top, what the project is, the revision it was mapped at, the map's size, and a link to the project's page. Each project page, built from `src/pages/in-the-wild/[slug].astro`, keeps the sidebar and shows the map in a frame, with a link to the map at full screen.
-- `.github/workflows/site.yml` deploys `main` to https://boundary-map.meaningfool.net once the repository has the Cloudflare secrets that issue #7 lists under Before Starting.
+- The site is published by hand to https://boundary-map.meaningfool.net, with `npm run deploy` from `site/`, like the owner's other subdomains. `.github/workflows/site.yml` only builds it and checks the deploy.
 
 ## Decisions so far
 

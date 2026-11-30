@@ -1,16 +1,15 @@
 name: Site
 
-# Builds the documentation site in site/ and deploys it to Cloudflare Workers at
-# https://boundary-map.meaningfool.net. Pushes to main deploy; pull requests only
-# build and check the deploy. The deploy authenticates with the repository
-# secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Builds the documentation site in site/ and checks that it would deploy, on
+# pull requests and on main. Publishing is by hand: from site/, run
+# `npx wrangler login` once, then `npm run deploy`, which deploys to
+# https://boundary-map.meaningfool.net.
 on:
   push:
     branches: [main]
     paths: [site/**, skills/**, .claude-plugin/plugin.json, .github/workflows/site.yml]
   pull_request:
     paths: [site/**, skills/**, .claude-plugin/plugin.json, .github/workflows/site.yml]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,10 +17,6 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-latest
-    # Deploys go one at a time; a newer one waits for the one running.
-    concurrency:
-      group: ${{ github.event_name == 'pull_request' && format('site-pr-{0}', github.ref) || 'site-deploy' }}
-      cancel-in-progress: false
     defaults:
       run:
         working-directory: site
@@ -36,12 +31,4 @@ jobs:
       # Draws the In the wild maps with the skills' renderer, then builds dist/.
       - run: npm run build
       - run: npm run check
-      - name: Check the deploy
-        if: github.event_name == 'pull_request'
-        run: npx wrangler deploy --dry-run
-      - name: Deploy to Cloudflare Workers
-        if: github.event_name != 'pull_request'
-        run: npx wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - run: npx wrangler deploy --dry-run
