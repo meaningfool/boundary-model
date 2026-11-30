@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <style>
+    .box { fill: #fbf8f2; stroke: #1f1e1a; }
+    .line { stroke: #1f1e1a; }
+    .dot { fill: #df8901; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #131311; stroke: #efe9df; }
+      .line { stroke: #efe9df; }
+      .dot { fill: #e8a23a; }
+    }
+  </style>
+  <rect class="box" x="1.2" y="1.2" width="17.6" height="17.6" rx="4.6" stroke-width="1.9"/>
+  <line class="line" x1="10" y1="2.6" x2="10" y2="17.4" stroke-width="1.9" stroke-dasharray="2.4 2.6"/>
+  <circle class="dot" cx="10" cy="10" r="3.1"/>
+</svg>

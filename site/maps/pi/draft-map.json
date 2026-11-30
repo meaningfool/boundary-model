@@ -50,7 +50,7 @@
             { "name": "Session runtime", "why": "Replaces the session on new, resume, fork and import (src/core/agent-session-runtime.ts); works on the same sessions." },
             { "name": "Compaction and branch summaries", "why": "Decide cut points and write summaries but keep nothing (src/core/compaction/, \"Compaction and summarization utilities\"): the result counts only once the session appends it, the session decides when to compact and whether to take an extension's session_before_compact result instead, and AgentSession's header lists compaction among what it encapsulates. A step of Compact session and Branch session." },
             { "name": "Session wiring", "why": "The dependency-injection setup that builds the session and its services (src/core/sdk.ts, agent-session-services.ts)." },
-            { "name": "System prompt, messages, cache warmer, usage", "why": "Steps of a run on the same session state (system-prompt.ts, messages.ts, cache-warmer.ts, usage-totals.ts, cache-stats.ts, nested-tool-calls.ts); nested tool calls are recorded on the parent call's result, and cache warming is provider behaviour." },
+            { "name": "System prompt, messages, cache warmer, usage", "why": "Steps of a run on the same session state (system-prompt.ts, messages.ts, cache-warmer.ts, usage-totals.ts, cache-stats.ts, nested-tool-calls.ts); nested tool calls are recorded on the parent call's result, and cache warming is provider behavior." },
             { "name": "Built-in tools, codemode tool, tool search", "why": "Variants of the tool contract that the agent loop runs and the session chooses (src/core/tools/, src/extensions/codemode, src/extensions/tool-search): adapters to the working folder and the shell that keep no state of their own. Codemode's stored values are session entries it appends, and tool_search changes the session's active tools." },
             { "name": "Shell command runner and exec helper", "why": "Adapters to the shell for ! commands and for pi.exec (src/core/bash-executor.ts, exec.ts)." },
             { "name": "Export, share and bug report", "why": "Representations of the session and their uploads (src/core/export-html/, session-export.ts, bug-report.ts, src/modes/interactive/session-share.ts); they sit partly in the interactive mode's folder but work on the session." }
@@ -89,7 +89,7 @@
           "parts": [
             { "name": "Loader", "why": "Loads modules and maps the host packages, filling the registrations the runner reads (src/core/extensions/loader.ts)." },
             { "name": "Runner", "why": "Dispatches events and combines results over the same registrations (src/core/extensions/runner.ts)." },
-            { "name": "Extension contract", "why": "The ExtensionAPI and ExtensionContext types (src/core/extensions/types.ts): the contract behind the extension API interface, not a part with behaviour." },
+            { "name": "Extension contract", "why": "The ExtensionAPI and ExtensionContext types (src/core/extensions/types.ts): the contract behind the extension API interface, not a part with behavior." },
             { "name": "MCP server registrations", "why": "\"The core only validates and stores registrations\" (src/core/mcp-servers.ts); the MCP connections component connects them." },
             { "name": "Event bus", "why": "A channel extensions share (src/core/event-bus.ts)." },
             { "name": "Built-in extension list", "why": "The code that registers the built-in extensions, llama.cpp, codemode, tool search and MCP, the last three replaceable by an extension that registers the same tool or command (src/extensions/index.ts)." }
@@ -160,11 +160,11 @@
       "resources": ["Model", "Model response", "Provider credential"],
       "parts": [
         { "name": "Models collection", "why": "Holds the provider set, alone writes credentials (login, logout and OAuth refresh inside the credential store's modify) and stored model lists, and routes each request to the provider that owns the model with its auth applied (src/models.ts, src/auth/resolve.ts); the only part that passes, so the library is not opened." },
-        { "name": "Provider factories", "why": "Variants of the Provider contract, each an adapter to an outside model service with its catalog, auth semantics and stream behaviour (src/providers/). They hold no record only they change: Models persists a dynamic provider's model list before running its update, and runs its OAuth refresh inside Models' own credential write." },
+        { "name": "Provider factories", "why": "Variants of the Provider contract, each an adapter to an outside model service with its catalog, auth semantics and stream behavior (src/providers/). They hold no record only they change: Models persists a dynamic provider's model list before running its update, and runs its OAuth refresh inside Models' own credential write." },
         { "name": "API implementations", "why": "Wire-protocol adapters shared by providers (src/api/)." },
         { "name": "Auth and OAuth flows", "why": "Each provider's sign-in and refresh flows (src/auth/oauth/), whose credentials the Models collection stores; the credential store is storage the host supplies (src/auth/credential-store.ts)." },
         { "name": "Model catalog", "why": "Generated model data and the store contract for refreshed lists (src/models.generated.ts, src/providers/*.models.ts, src/model-catalog.ts, src/models-store.ts)." },
-        { "name": "Cache-warming policy", "why": "Stateless numbers for hosts that warm prompt caches (src/cache-warming.ts: \"Hosts own the scheduling; this module owns the numbers\"); it serves no capability, since cache warming is provider behaviour." },
+        { "name": "Cache-warming policy", "why": "Stateless numbers for hosts that warm prompt caches (src/cache-warming.ts: \"Hosts own the scheduling; this module owns the numbers\"); it serves no capability, since cache warming is provider behavior." },
         { "name": "Utilities and telemetry schema", "why": "Event streams, tool-argument validation through pi-schema, transcript helpers, environment key lookup, a registry of session clean-up callbacks and request spans through pi-telemetry (src/utils/, src/env-api-keys.ts, src/session-resources.ts, src/telemetry.ts)." },
         { "name": "Faux provider", "why": "A scripted provider for tests (src/providers/faux.ts): test help offered to library users." },
         { "name": "Entry modules", "why": "Export surfaces (src/index.ts, oauth.ts, lazy-oauth.ts, bun-oauth.ts, bedrock-provider.ts, lazy-bedrock-provider.ts); check-entry-graphs budgets what ./models and ./utils/* may reach." },
@@ -230,7 +230,7 @@
       "resources": ["MCP connection", "MCP tool", "MCP resource", "MCP sign-in"],
       "parts": [
         { "name": "Config validation, naming and content conversion", "why": "Helpers for applications that keep nothing (src/config.ts, naming.ts, input-schema.ts, model-content.ts, output-limit.ts, result-schema.ts), the package entry (src/index.ts) and the testing entry (src/testing/)." },
-        { "name": "AuthProvider contract", "why": "The interface between the Streamable HTTP transport and MCP OAuth (src/auth-provider.ts), not a part with behaviour." }
+        { "name": "AuthProvider contract", "why": "The interface between the Streamable HTTP transport and MCP OAuth (src/auth-provider.ts), not a part with behavior." }
       ],
       "components": [
         {
@@ -449,7 +449,7 @@
       "packages/agent/vitest.config.ts", "packages/ai/vitest.config.ts", "packages/coding-agent/vitest.config.ts", "packages/mcp/vitest.config.ts", "packages/codemode/vitest.config.ts", "packages/schema/vitest.config.ts",
       "vitest.base.ts", "test.sh"
     ] },
-    { "place": "Behavioural evals", "kind": "tooling", "paths": ["packages/evals/**"] },
+    { "place": "Behavioral evals", "kind": "tooling", "paths": ["packages/evals/**"] },
     { "place": "Build, packaging and release", "kind": "tooling", "paths": [
       "scripts/**", "nix/**", "flake.nix", "flake.lock", "package.json", "package-lock.json", ".npmrc", ".gitignore", ".gitattributes", "pi-test.sh", "pi-test.ps1", "pi-test.bat",
       "packages/coding-agent/install-lock/**", "packages/coding-agent/scripts/**", "packages/ai/scripts/**",
@@ -588,7 +588,7 @@
         {
           "name": "Extend Pi",
           "type": "core",
-          "description": "Add tools, commands, providers and behaviour to Pi from inside its process.",
+          "description": "Add tools, commands, providers and behavior to Pi from inside its process.",
           "capabilities": [
             { "name": "Register tool", "takes": "a tool definition: name, description, parameter schema, execute function and optional renderers", "gives": "a tool the model can call, active now or on request", "acts": [{ "mode": "produces", "resource": "Tool" }], "interfaces": ["extension API"] },
             { "name": "Register command", "takes": "a slash command, keyboard shortcut or command-line flag with its handler", "gives": "it available to the user in the session", "acts": [{ "mode": "produces", "resource": "Command" }], "interfaces": ["extension API"] },
@@ -1491,7 +1491,7 @@
   "excluded": [
     { "name": "Experimental product line", "why": "apps/p2, apps/p2-mac, apps/p3, packages/chord, packages/durable and packages/env are outside the corpus by the caller's choice." },
     { "name": "Tests and test support", "why": "Engineering tooling: packages' test folders, vitest configs and test.sh check the system." },
-    { "name": "Behavioural evals", "why": "Engineering tooling: packages/evals measures the coding agent with and without its documentation." },
+    { "name": "Behavioral evals", "why": "Engineering tooling: packages/evals measures the coding agent with and without its documentation." },
     { "name": "Build, packaging and release scripts", "why": "Engineering tooling: scripts/, nix, install-lock, binary builds and npm publishing build and ship the system." },
     { "name": "CI, repository automation and contributors", "why": "Engineering tooling: .github workflows, issue templates, the contributor gate in CONTRIBUTING.md and husky hooks work on the repository, not with Pi." },
     { "name": "Maintainers' Pi resources", "why": "Engineering tooling: .pi holds the repository's own prompts, skills and extensions its maintainers use with Pi to work on Pi." },
@@ -1499,8 +1499,8 @@
     { "name": "Lint, format, type and architecture checks", "why": "Engineering tooling, read as evidence: scripts/check-entry-graphs.mjs and check-runtime-deps.mjs state which modules a package may reach." },
     { "name": "Installing, updating and removing Pi itself", "why": "Setting up the system: the installers, `pi update` for Pi, Nix, standalone binaries and running Pi in a container or sandbox (docs/containerization.md) work on Pi, not with it." },
     { "name": "Pi package gallery", "why": "pi.dev lists npm packages with the pi-package keyword; the gallery runs on pi.dev, outside this repository." },
-    { "name": "Update notice and install report", "why": "Provider behaviour: Pi asks pi.dev for the latest version and reports installs on its own." },
-    { "name": "Automatic compaction, retries, cache warming and catalog refresh", "why": "Provider behaviour done without the user asking; the manual forms are capabilities." },
+    { "name": "Update notice and install report", "why": "Provider behavior: Pi asks pi.dev for the latest version and reports installs on its own." },
+    { "name": "Automatic compaction, retries, cache warming and catalog refresh", "why": "Provider behavior done without the user asking; the manual forms are capabilities." },
     { "name": "Diagnostics", "why": "/debug and pi-debug.log, mcp.log, crash logs and start-up timings read the system's own state." },
     { "name": "Information about Pi itself", "why": "/changelog, /hotkeys, --help and --version show Pi's release notes, shortcuts and options rather than work done with it." },
     { "name": "Extension helpers pi.exec and pi.events", "why": "Helpers for extension code (run a process, message other extensions), not capabilities on Pi's resources." },
