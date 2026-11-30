@@ -775,13 +775,13 @@
         {
           "name": "Extend the apps",
           "type": "core",
-          "description": "Add commands, views, renderers, editor behaviour, formats and settings to the apps.",
+          "description": "Add commands, views, renderers, editor behavior, formats and settings to the apps.",
           "capabilities": [
             { "name": "Register command", "takes": "a name, a label, an icon and a function", "gives": "a command users can run from menus, toolbars, shortcuts or the command palette", "acts": [{ "mode": "produces", "resource": "Command" }] },
             { "name": "Run command", "takes": "a command name and arguments", "gives": "the command's result, built-in or from a plugin", "acts": [{ "mode": "observes", "resource": "Command" }] },
             { "name": "Create view", "takes": "HTML, CSS and scripts, or a command and a place", "gives": "a panel, dialog, editor view, note list view, menu item or toolbar button in the app", "acts": [{ "mode": "produces", "resource": "Plugin view" }] },
             { "name": "Update view", "takes": "a view and new content, visibility or a message", "gives": "the view changed, shown or hidden, and messages exchanged with its scripts", "acts": [{ "mode": "mutates", "resource": "Plugin view" }] },
-            { "name": "Register content script", "takes": "a Markdown-it plugin or a CodeMirror extension", "gives": "custom rendering in the viewer or custom behaviour in the Markdown editor", "acts": [{ "mode": "produces", "resource": "Content script" }] },
+            { "name": "Register content script", "takes": "a Markdown-it plugin or a CodeMirror extension", "gives": "custom rendering in the viewer or custom behavior in the Markdown editor", "acts": [{ "mode": "produces", "resource": "Content script" }] },
             { "name": "Register import or export format", "takes": "a module with a format, a description and an import or export function", "gives": "the format in the app's import or export menu", "acts": [{ "mode": "produces", "resource": "Format module" }] },
             { "name": "Register setting", "takes": "a settings section and settings", "gives": "the settings shown in the configuration screen", "acts": [{ "mode": "produces", "resource": "Plugin setting" }] },
             { "name": "Change setting value", "takes": "a setting key and a value", "gives": "the setting read or changed", "acts": [{ "mode": "mutates", "resource": "Plugin setting" }] }
@@ -2377,7 +2377,7 @@
     { "name": "Team admin (Joplin Cloud Teams)", "why": "readme/apps/teams.md and joplin_server_business.md describe team management, but packages/server has no teams routes, models or views: documented but absent from the code." },
     { "name": "Email to Note", "why": "readme/apps/email_to_note.md describes forwarding emails into an Inbox notebook, but packages/server has no inbound email handling: documented but absent from the code." },
     { "name": "Background jobs of the apps", "why": "Scheduled sync, revision collection, OCR scanning, embedding indexing, background decryption, orphaned-attachment clean-up and automatic trash emptying are what the apps do on their own; the capabilities they serve are listed instead." },
-    { "name": "Automatic server maintenance and rate limits", "why": "Scheduled task runs, the heartbeat log task, brute-force and rate limiters (packages/server/src/utils/request) are provider behaviour; running a task by hand is listed as a capability." },
+    { "name": "Automatic server maintenance and rate limits", "why": "Scheduled task runs, the heartbeat log task, brute-force and rate limiters (packages/server/src/utils/request) are provider behavior; running a task by hand is listed as a capability." },
     { "name": "Health checks", "why": "GET /ping on the Data API and api/ping on the server only tell a client the service is there." },
     { "name": "Crash reports, logs and app updates", "why": "The desktop app's Sentry crash reporting (app-desktop/bridge.ts), debug logs and log screens, the terminal app's export-sync-status, and the update check and auto-updater (checkForUpdates.ts, services/autoUpdater) are diagnostics or work on the app itself." },
     { "name": "Settings and appearance", "why": "The configuration screen, themes, custom CSS, keyboard shortcuts, the sync target choice and running a second desktop instance set how the apps behave; settings are not resources in the model, and the capabilities they configure are listed instead." },

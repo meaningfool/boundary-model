@@ -736,8 +736,8 @@
           "type": "core",
           "description": "Make a provider's model or service usable everywhere in LangChain and check that it behaves to standard.",
           "capabilities": [
-            { "name": "Implement integration", "takes": "the provider's calls written into a base class's required methods (_generate and _stream for chat models, embed_documents and embed_query for embeddings, add_texts and similarity_search for vector stores, _get_relevant_documents for retrievers, _run for tools)", "gives": "a class with LangChain's standard behaviour: invoke, stream, batch, callbacks, caching, tool binding, structured output and standard content blocks", "acts": [{ "mode": "produces", "resource": "Integration" }], "interfaces": ["langchain-core package"] },
-            { "name": "Run standard tests", "takes": "the integration class, its constructor parameters and the features it supports", "gives": "a pass, a fail or an expected failure for each standard behaviour, against the live service or recorded responses", "acts": [{ "mode": "observes", "resource": "Integration" }], "interfaces": ["langchain-tests package"] }
+            { "name": "Implement integration", "takes": "the provider's calls written into a base class's required methods (_generate and _stream for chat models, embed_documents and embed_query for embeddings, add_texts and similarity_search for vector stores, _get_relevant_documents for retrievers, _run for tools)", "gives": "a class with LangChain's standard behavior: invoke, stream, batch, callbacks, caching, tool binding, structured output and standard content blocks", "acts": [{ "mode": "produces", "resource": "Integration" }], "interfaces": ["langchain-core package"] },
+            { "name": "Run standard tests", "takes": "the integration class, its constructor parameters and the features it supports", "gives": "a pass, a fail or an expected failure for each standard behavior, against the live service or recorded responses", "acts": [{ "mode": "observes", "resource": "Integration" }], "interfaces": ["langchain-tests package"] }
           ]
         },
         {

@@ -1,5 +1,5 @@
 ---
-// Page 05: one card per mapped project, with a still of the top of its map, what the project is,
+// Page 05: one card per mapped project, with a still of its map's first level, what the project is,
 // the revision it was mapped at, the map's size, and a link to the project's page, which shows the
 // map in a frame. Only the stills load with this page; a map loads when someone opens it.
 import { Image } from "astro:assets";
@@ -17,7 +17,7 @@ const still = (slug: string) => stills[`../../assets/wild/${slug}.webp`].default
         <Image
           class="still"
           src={still(p.slug)}
-          alt={`The top of the ${p.name} map: who uses ${p.name}, and its first provider.`}
+          alt={`The first level of the ${p.name} map: who uses ${p.name}, and its providers.`}
           widths={[340, 680]}
           sizes="(min-width: 50rem) 330px, 100vw"
           loading="lazy"
