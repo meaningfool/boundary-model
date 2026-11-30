@@ -192,9 +192,9 @@ Examples:
 ### Output
 
 - Each capability mode gives a typical output:
-  - Mutates, when it modifies resources: the changed resource or property. "Change order status" gives the order with its new status.
+  - Mutates, when it changes the state of resources that already exist: the changed resource or property. "Change order status" gives the order with its new status.
   - Observes, when it exposes resources' state: a representation of that state. "Review past orders" gives a list of orders.
-  - Produces, when it creates something from resources: a new resource, a representation, or a side effect. "Export monthly statement" gives a PDF.
+  - Produces, when it makes something new from resources it takes as input, and leaves them as they were: a new resource, a representation, or a side effect. "Export monthly statement" gives a PDF.
   - Reacts, when it acts on resources meeting a condition: a notification or a side effect. "Alert on low stock" sends a notification.
 - Do not model an output as a resource unless the consumer can identify, manage, relate, or act on it independently. Alerts are likely a resource that can be managed; the notifications they send are probably just an output.
 
