@@ -1,16 +1,11 @@
 ---
 // Page 03: the nine skills at a glance. On top, the two skills every other one relies on. Below,
-// the skills that take an idea to a spec, the main purpose, as a pipeline where each skill is a box
-// and what goes in and comes out sits between the boxes; and, beside it, the optional skills that
-// keep a boundary map of the system, each with what it does. Each skill's name links to its
-// SKILL.md at the released version.
+// the skills that take an idea to a spec, the main purpose, as a pipeline (Pipeline.astro); and,
+// beside it, the optional skills that keep a boundary map of the system, each with what it does.
+// Each skill's name links to its SKILL.md at the released version.
+import Pipeline from "./Pipeline.astro";
+
 const url = (name: string) => `https://github.com/meaningfool/boundary-model/blob/v${__VERSION__}/skills/${name}/SKILL.md`;
-const pipeline = [
-  ["shape-boundaries", "Boundary changes"],
-  ["slice", "Slices"],
-  ["refine", "Expected behavior and design decisions"],
-  ["to-issues", "Issues"],
-];
 const maintenance = [
   ["extract-boundaries", "Drafts a map of your system from its code."],
   ["review-boundaries", "Reviews the map with you, screen by screen."],
@@ -40,28 +35,10 @@ const shared = [
   </div>
   <div class="job main">
     <span class="klab">From idea to spec</span>
-    <ol class="pipe">
-      <li class="inputs">
-        <span class="in">Your idea</span>
-        <span class="plus" aria-hidden="true">+</span>
-        <span class="in">(optional) Boundary map</span>
-      </li>
-      {
-        pipeline.map(([name, out]) => (
-          <>
-            <li class="step">
-              <a class="skill" href={url(name)}>
-                <code>{name}</code>
-              </a>
-            </li>
-            <li class="io">{out}</li>
-          </>
-        ))
-      }
-    </ol>
+    <Pipeline full />
   </div>
   <div class="job">
-    <span class="klab">Map maintenance <span class="opt">(optional)</span></span>
+    <span class="klab">Boundary map maintenance <span class="opt">(optional)</span></span>
     <ul class="list">
       {
         maintenance.map(([name, about]) => (
@@ -103,7 +80,7 @@ const shared = [
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
-  .klab .opt {
+  .opt {
     color: var(--bm-fg3);
   }
   ul,
@@ -148,71 +125,6 @@ const shared = [
     color: var(--bm-fg);
     font-family: var(--__sl-font-mono);
     font-size: 12.5px;
-  }
-  .pipe {
-    display: grid;
-    justify-items: start;
-  }
-  .pipe .step {
-    margin: 0;
-  }
-  .io {
-    position: relative;
-    margin-left: 18px;
-    padding: 8px 0 8px 14px;
-    border-left: 1px solid var(--bm-fg4);
-    color: var(--bm-fg);
-    font-size: 13.5px;
-    font-weight: 500;
-    line-height: 1.45;
-  }
-  /* Two inputs: each drops a line onto the first skill's box, which is wide enough to take both. */
-  .inputs {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    padding-bottom: 12px;
-  }
-  .in {
-    position: relative;
-    color: var(--bm-fg);
-    font-size: 13.5px;
-    font-weight: 500;
-  }
-  .in::after {
-    content: "";
-    position: absolute;
-    left: 18px;
-    top: 100%;
-    height: 12px;
-    margin-top: 2px;
-    border-left: 1px solid var(--bm-fg4);
-  }
-  .in:last-child::after {
-    left: 60%;
-  }
-  .plus {
-    color: var(--bm-fg3);
-    font-size: 14px;
-  }
-  .inputs + .step .skill {
-    min-width: 250px;
-  }
-  .io:last-child {
-    padding-bottom: 0;
-    border-left: 0;
-  }
-  .io:last-child::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 8px;
-    border-left: 1px solid var(--bm-fg4);
-  }
-  .opt {
-    color: var(--bm-fg3);
-    font-weight: 400;
   }
   @media (max-width: 40rem) {
     .jobs,

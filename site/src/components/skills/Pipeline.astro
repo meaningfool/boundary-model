@@ -1,0 +1,179 @@
+---
+// The skills that take an idea to a spec, as a pipeline: each skill is a box, and what goes in and
+// comes out sits between the boxes. Page 03 shows it in its overview, with the boundary map as a
+// second, optional input and each skill linked to its SKILL.md. Page 01 shows the short version:
+// your idea alone, refine giving only the design decisions, notes that mark the boundary changes as
+// the behavior changes and the design decisions as the details, and no links.
+interface Props {
+  /** Page 03: the boundary map as an optional second input, and links to the skills. */
+  full?: boolean;
+}
+const { full = false } = Astro.props;
+const url = (name: string) => `https://github.com/meaningfool/boundary-model/blob/v${__VERSION__}/skills/${name}/SKILL.md`;
+const steps = [
+  { skill: "shape-boundaries", out: "Boundary changes", note: "the behavior changes, agreed first", key: "behavior" },
+  { skill: "slice", out: "Slices" },
+  {
+    skill: "refine",
+    out: full ? "Expected behavior and design decisions" : "Design decisions",
+    note: "the details, settled last",
+    key: "details",
+  },
+  { skill: "to-issues", out: "Issues" },
+];
+---
+
+<div class:list={[{ box: !full }, "not-content"]}>
+<ol class:list={["pipe", { home: !full }]}>
+  <li class="inputs">
+    <span class="in">Your idea</span>
+    {
+      full && (
+        <>
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="in">(optional) Boundary map</span>
+        </>
+      )
+    }
+  </li>
+  {
+    steps.map((s) => (
+      <>
+        <li class="step">
+          {full ? (
+            <a class="skill" href={url(s.skill)}>
+              <code>{s.skill}</code>
+            </a>
+          ) : (
+            <span class="skill">
+              <code>{s.skill}</code>
+            </span>
+          )}
+        </li>
+        <li class:list={["io", !full && s.key]}>
+          <span>{s.out}</span>
+          {!full && s.note && <span class="note">← {s.note}</span>}
+        </li>
+      </>
+    ))
+  }
+</ol>
+</div>
+
+<style>
+  .box {
+    margin-top: 20px;
+    padding: 18px 20px 20px;
+    border: 1px solid var(--bm-line);
+    border-radius: 12px;
+  }
+  .pipe {
+    display: grid;
+    justify-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    margin: 0;
+  }
+  .skill {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--bm-fg3);
+    border-radius: 6px;
+    background: var(--bm-bg);
+    text-decoration: none;
+  }
+  a.skill:hover {
+    border-color: var(--bm-accent);
+  }
+  .skill code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bm-fg);
+    font-family: var(--__sl-font-mono);
+    font-size: 12.5px;
+  }
+  /* The inputs drop a line each onto the first skill's box, which is wide enough to take both. */
+  .inputs {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+  .in {
+    position: relative;
+    color: var(--bm-fg);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .in::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 100%;
+    height: 12px;
+    margin-top: 2px;
+    border-left: 1px solid var(--bm-fg4);
+  }
+  .in:last-child:not(:first-child)::after {
+    left: 60%;
+  }
+  .plus {
+    color: var(--bm-fg3);
+    font-size: 14px;
+  }
+  .pipe:not(.home) .inputs + .step .skill {
+    min-width: 250px;
+  }
+  .io {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    margin-left: 18px;
+    padding: 8px 0 8px 14px;
+    border-left: 1px solid var(--bm-fg4);
+    color: var(--bm-fg);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .io:last-child {
+    position: relative;
+    padding-bottom: 0;
+    border-left: 0;
+  }
+  .io:last-child::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 8px;
+    border-left: 1px solid var(--bm-fg4);
+  }
+  .note {
+    color: var(--bm-fg3);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  /* Page 01: the boundary changes stand out as the behavior changes; the details stay quiet. */
+  .home .io.behavior > span:first-child {
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: var(--bm-new-bg);
+    color: var(--bm-new-fg);
+    font-weight: 600;
+  }
+  .home .io.behavior .note {
+    color: var(--bm-accent);
+  }
+  .home .io.details > span:first-child {
+    padding: 0 8px;
+    border: 1px dashed var(--bm-line2);
+    border-radius: 4px;
+    color: var(--bm-fg2);
+  }
+</style>

@@ -18,9 +18,10 @@ hero:
         data-copy: Install the boundary model skills from https://github.com/meaningfool/boundary-model, following the Install section of its README.
 ---
 
-import Flow from "../../components/home/Flow.astro";
 import Levels from "../../components/home/Levels.astro";
 import Problems from "../../components/home/Problems.astro";
+import StoreFigure from "../../components/model/StoreFigure.astro";
+import Pipeline from "../../components/skills/Pipeline.astro";
 
 ## How do you know you understand each other (you and your agents)?
 
@@ -34,7 +35,13 @@ The solution is a shared map, so that each new conversation starts from a known 
 
 Each step works one level closer to the code. You agree on what changes for the people using the system before anyone decides how to build it.
 
-<Flow />
+<Pipeline />
+
+A `boundary change` is any change to the `boundary model` of your system: the map of who uses it, through which interfaces, to do what, and what it is made of.
+
+<StoreFigure plain />
+
+[How the skills work together](/skills/) follows each step in detail, on an example.
 
 ## Boundaries, level by level
 

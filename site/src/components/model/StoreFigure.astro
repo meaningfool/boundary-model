@@ -1,11 +1,16 @@
 ---
 // Page 02: one boundary of the Store, drawn, with a numbered key to the core concepts the page
-// defines above it. The key names them, as code, without definitions, and each number sits by the
+// defines above it; page 01 shows the drawing alone, with `plain`. The key names them, as code, without definitions, and each number sits by the
 // name of what it marks. The boundary is its own line between the Shopper and the Store, with the
 // interfaces as dots on it. Inside the Store, three columns, as in the map viewer: what shoppers can
 // do, the capabilities; what they act on, the resources; and, past a dashed line, what the Store is
 // made of, its components, only named. Lines show which capability acts on which resource, and
 // which component keeps each resource.
+interface Props {
+  /** Page 01: the drawing alone, without the numbered markers and their key. */
+  plain?: boolean;
+}
+const { plain = false } = Astro.props;
 const terms = [
   ["consumer", [10, 118]],
   ["provider", [212, 10]],
@@ -96,6 +101,7 @@ const acts = [
       <rect class="s-comp" x="624" y="190" width="130" height="34" rx="4"></rect>
       <text class="s-n" x="636" y="212">Payments</text>
       {
+        !plain &&
         terms.map(([, [x, y]], i) => (
           <g class="s-mk">
             <circle cx={x} cy={y} r="8" />
@@ -107,16 +113,20 @@ const acts = [
       }
     </svg>
   </div>
+  {
+    !plain && (
   <ol class="terms">
-    {
-      terms.map(([name], i) => (
-        <li>
-          <span class="b">{i + 1}</span>
-          <code>{name}</code>
-        </li>
-      ))
-    }
-  </ol>
+      {
+        terms.map(([name], i) => (
+          <li>
+            <span class="b">{i + 1}</span>
+            <code>{name}</code>
+          </li>
+        ))
+      }
+    </ol>
+    )
+  }
 </figure>
 
 <style>
