@@ -16,10 +16,12 @@ export default defineConfig({
     starlight({
       title: "boundary model",
       description: "Agent skills that keep a shared map of your system, for you and your agent, and plan changes against it.",
-      // The tab icon is the site title's logo, public/favicon.svg, which Starlight links by default.
-      // favicon.ico, drawn from it by scripts/draw-icons.mjs, is for browsers without SVG icons;
-      // its size tells the others to keep the SVG.
-      head: [{ tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } }],
+      // The tab icon is the site title's logo. icon.ico, drawn from it by scripts/draw-icons.mjs, is
+      // for browsers without SVG icons; its size tells the others to keep the SVG. The names are not
+      // favicon.*, which returned 404 before the icon existed: a browser that remembers the 404
+      // would not ask again.
+      favicon: "/icon.svg",
+      head: [{ tag: "link", attrs: { rel: "icon", href: "/icon.ico", sizes: "32x32" } }],
       // No search box: the site has six pages.
       pagefind: false,
       // No list of the page's sections, on the right or at the top on phones.
