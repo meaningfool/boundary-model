@@ -78,15 +78,17 @@ const consumers = ["Shopper", "Fraud analyst", "Store manager"];
         <line class="bnd" x1="150" y1="44" x2="150" y2="156" />
         <circle class="dot" cx="150" cy="70" r="4.5" />
         <circle class="dot" cx="150" cy="130" r="4.5" />
-        <text class="s" x="160" y="62">web shop</text>
-        <text class="s" x="160" y="148">mobile app</text>
+        <line class="line" x1="64" y1="58" x2="84" y2="58" />
+        <text class="s" x="140" y="62" text-anchor="end">web shop</text>
+        <line class="line app" x1="58" y1="148" x2="78" y2="148" />
+        <text class="s" x="140" y="152" text-anchor="end">mobile app</text>
         <path class="line" d="M155 70 C210 70 210 79 264 79" />
-        <path class="line" d="M155 130 C210 130 210 79 264 79" />
+        <path class="line app" d="M155 130 C210 130 210 79 264 79" />
         <path class="line" d="M155 70 C210 70 210 107 264 107" />
-        <path class="line" d="M155 130 C210 130 210 107 264 107" />
+        <path class="line app" d="M155 130 C210 130 210 107 264 107" />
         <path class="line" d="M155 70 C210 70 210 135 264 135" />
-        <path class="line" d="M155 130 C210 130 210 135 264 135" />
-        <path class="line" d="M155 130 C210 130 210 163 264 163" />
+        <path class="line app" d="M155 130 C210 130 210 135 264 135" />
+        <path class="line app" d="M155 130 C210 130 210 163 264 163" />
         <rect class="frame" x="240" y="0.5" width="278" height="198" rx="4" />
         <text class="k" x="256" y="20">PROVIDER</text>
         <text class="n" x="256" y="40">Store</text>
@@ -272,6 +274,10 @@ const consumers = ["Shopper", "Fraud analyst", "Store manager"];
     fill: none;
     stroke: var(--bm-fg4);
     stroke-width: 1;
+  }
+  .line.app {
+    stroke: var(--bm-fg2);
+    stroke-dasharray: 4 3;
   }
   .link {
     fill: none;

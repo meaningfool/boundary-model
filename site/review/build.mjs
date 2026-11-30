@@ -88,6 +88,8 @@ for (const file of files(build)) {
     .replace(/(href|src)="\/"/g, (_, a) => `${a}="${rel("index.html")}"`)
     .replace(/(href|src|content)="\/(?!\/)([^"]*)"/g, (_, a, p) => `${a}="${rel(a === "href" || p.endsWith("/") ? pageFile(p) : p)}"`)
     .replace(/url\(\/(?!\/)([^)]*)\)/g, (_, p) => `url(${rel(p)})`)
+    // Responsive images list several root-relative files in one srcset.
+    .replace(/srcset="([^"]*)"/g, (_, set) => `srcset="${set.replace(/(^|,\s*)\/(?!\/)/g, (m, sep) => `${sep}${rel("")}`)}"`)
     .replace(/(<a [^>]*href="[^"]*maps\/[^"]*") target="_blank" rel="noopener"/g, "$1")
     .replace(/, in a new tab</g, "<");
   writeFileSync(file, s);

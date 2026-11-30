@@ -1,12 +1,13 @@
 // The maps page 05, In the wild, lists: real open-source projects, each mapped by the skills from
 // its own code. `draw-maps.mjs` draws each one to public/maps/<slug>/, `shoot-wild.mjs` takes the
 // still each card shows, and the page reads the rest from here. The facts come from
-// ../maps/README.md and each map's own system description.
+// ../maps/README.md and each map's own system description. Each `about` follows one pattern: "A
+// <kind of thing> for or that <its main job>.", in under fifteen words.
 export const wild = [
   {
     slug: "astro",
     name: "Astro",
-    about: "The web framework for content-driven websites, with its compiler, integrations and tools.",
+    about: "A web framework for building content-driven websites.",
     repo: "withastro/astro",
     revision: "4c72ca5",
     levels: 4,
@@ -16,7 +17,7 @@ export const wild = [
   {
     slug: "celld",
     name: "celld",
-    about: "A self-hosted daemon that runs Cloudflare Workers applications on the operator's own machines.",
+    about: "A self-hosted runtime for Cloudflare Workers applications.",
     repo: "denoland/celld",
     note: "v0.6.3",
     revision: "8702f6d",
@@ -27,7 +28,7 @@ export const wild = [
   {
     slug: "cloudflare-os",
     name: "Cloudflare OS",
-    about: "A company's own AI workspace on Cloudflare Workers, where an agent builds small private apps.",
+    about: "An AI workspace on Cloudflare Workers, where an agent builds small private apps.",
     repo: "cloudflare/cloudflare-os",
     revision: "7391957",
     levels: 4,
@@ -37,7 +38,7 @@ export const wild = [
   {
     slug: "executor",
     name: "Executor",
-    about: "Keeps people's accounts for the services they use, and serves them as tools to people and to AI agents.",
+    about: "A tool server that turns people's accounts on other services into tools for AI agents.",
     repo: "UsefulSoftwareCo/executor",
     note: "branch v2",
     revision: "c8bb046",
@@ -48,7 +49,7 @@ export const wild = [
   {
     slug: "joplin",
     name: "Joplin",
-    about: "An open-source note-taking app that syncs notes across devices, with a server for sharing and publishing.",
+    about: "A note-taking app that syncs notes across devices.",
     repo: "laurent22/joplin",
     note: "branch dev",
     revision: "981e5a3",
@@ -59,7 +60,7 @@ export const wild = [
   {
     slug: "langchain",
     name: "LangChain",
-    about: "Python libraries for building applications and agents on large language models.",
+    about: "A set of Python libraries for building apps and agents on language models.",
     repo: "langchain-ai/langchain",
     revision: "9d461bb",
     levels: 4,
@@ -69,7 +70,7 @@ export const wild = [
   {
     slug: "pi",
     name: "Pi",
-    about: "A minimal agent harness: the `pi` coding agent, and the libraries it ships.",
+    about: "A minimal coding agent for the terminal, with the libraries it ships.",
     repo: "earendil-works/pi",
     revision: "362bf6f",
     levels: 3,
@@ -79,7 +80,7 @@ export const wild = [
   {
     slug: "rivet",
     name: "Rivet",
-    about: "Runs long-lived actors with their own state and database, self-hosted or in a managed cloud.",
+    about: "A platform for long-lived actors with their own state, self-hosted or managed.",
     repo: "rivet-dev/rivet",
     revision: "f89614f",
     levels: 4,
@@ -89,7 +90,7 @@ export const wild = [
   {
     slug: "t3code",
     name: "T3 Code",
-    about: "Desktop, web and mobile apps that control coding agents running on your own machine.",
+    about: "A set of desktop, web and mobile apps for controlling coding agents on your machine.",
     repo: "pingdotgg/t3code",
     revision: "667cb3b",
     levels: 4,
