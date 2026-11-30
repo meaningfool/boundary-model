@@ -1,86 +1,100 @@
 ---
 // Page 02: one boundary of the Store, drawn, with a numbered key to the core concepts the page
-// defines above it. The key names them, as code, without definitions. The boundary is its own line
-// between the Shopper and the Store, with the interfaces as dots on it. Inside the Store, a dashed
-// line keeps what shoppers can do apart from the components inside. Capabilities and resources
-// are both small chips: capabilities in the text face, resources in the mono face, each listed
-// under its label.
+// defines above it. The key names them, as code, without definitions, and each number sits by the
+// name of what it marks. The boundary is its own line between the Shopper and the Store, with the
+// interfaces as dots on it. Inside the Store, three columns, as in the map viewer: what shoppers can
+// do, the capabilities; what they act on, the resources; and, past a dashed line, what the Store is
+// made of, its components, only named. Lines show which capability acts on which resource, and
+// which component keeps each resource.
 const terms = [
-  ["consumer", [100, 118]],
-  ["provider", [210, 10]],
-  ["boundary", [140, 58]],
-  ["interface", [128, 106]],
-  ["capability", [418, 168]],
-  ["resource", [569, 154]],
+  ["consumer", [10, 118]],
+  ["provider", [212, 10]],
+  ["boundary", [140, 46]],
+  ["interface", [154, 84]],
+  ["capability", [318, 116]],
+  ["resource", [504, 116]],
 ] as const;
-const capabilities = ["Browse products", "Place order", "List past orders", "See loyalty balance"];
-const storefront = [
-  ["Product", 490, 54],
-  ["Order", 548, 42],
-  ["Loyalty balance", 594, 96],
+const capabilities = [
+  ["Browse products", 136],
+  ["Place order", 164],
+  ["List past orders", 192],
+  ["See loyalty balance", 220],
 ] as const;
+const resources = [
+  ["Product", 136],
+  ["Order", 178],
+  ["Loyalty balance", 220],
+] as const;
+// Which capability acts on which resource, by their rows.
+const acts = [
+  [136, 136],
+  [164, 178],
+  [164, 220],
+  [192, 178],
+  [220, 220],
+];
 ---
 
 <figure class="fig not-content">
   <div class="scrollx">
-    <svg viewBox="0 0 720 316" role="img" aria-label="The Store example. The Shopper uses the Store across one boundary, through two interfaces, the web shop and the mobile app. The Store offers four capabilities: Browse products, Place order, List past orders and See loyalty balance. Inside the Store, at Level 2, Storefront keeps Product, Order and Loyalty balance, Payments keeps Charge, and Payments uses an outside service, the Card network.">
-      <text class="s-k" x="0" y="14">LEVEL 1</text>
-      <rect class="s-box" x="0.5" y="118" width="100" height="48" rx="4"></rect>
-      <text class="s-k" x="10" y="135">CONSUMER</text>
-      <text class="s-n" x="10" y="154">Shopper</text>
-      <path class="s-line" d="M101 142 C120 142 120 118 140 118"></path>
-      <path class="s-line" d="M101 142 C120 142 120 166 140 166"></path>
-      <line class="s-bnd" x1="140" y1="88" x2="140" y2="198"></line>
-      <circle class="s-dot" cx="140" cy="118" r="4.5"></circle>
-      <circle class="s-dot" cx="140" cy="166" r="4.5"></circle>
-      <text class="s-s" x="149" y="110">web shop</text>
-      <text class="s-s" x="149" y="184">mobile app</text>
-      <text class="s-k" x="140" y="78" text-anchor="middle">BOUNDARY</text>
-      <path class="s-line" d="M145 118 C195 118 195 150 236 150"></path>
-      <path class="s-line" d="M145 166 C195 166 195 170 236 170"></path>
-      <rect class="s-frame" x="210" y="10" width="508" height="300" rx="4"></rect>
-      <text class="s-k" x="226" y="30">PROVIDER</text>
-      <text class="s-n" x="226" y="48">Store</text>
-      <text class="s-s" x="226" y="64">Home goods, sold online</text>
-      <line class="s-div" x1="462" y1="84" x2="462" y2="298"></line>
-      <text class="s-k" x="236" y="96">WHAT SHOPPERS CAN DO</text>
-      <text class="s-k" x="478" y="96">INSIDE · COMPONENTS · LEVEL 2</text>
-      <rect class="s-group" x="236" y="106" width="206" height="136" rx="4"></rect>
-      <text class="s-k" x="248" y="122">CAPABILITIES</text>
+    <svg viewBox="0 0 780 252" role="img" aria-label="The Store example. The Shopper uses the Store across one boundary, through two interfaces, the web shop and the mobile app. What shoppers can do: Browse products, Place order, List past orders and See loyalty balance. What they act on: the resources Product, Order and Loyalty balance. What the Store is made of: Storefront, which keeps those resources, and Payments, with a boundary between them.">
+      <rect class="s-box" x="10.5" y="118" width="100" height="48" rx="4"></rect>
+      <text class="s-k" x="24" y="135">CONSUMER</text>
+      <text class="s-n" x="20" y="154">Shopper</text>
+      <path class="s-line" d="M111 142 C125 142 125 120 140 120"></path>
+      <path class="s-line" d="M111 142 C125 142 125 168 140 168"></path>
+      <text class="s-k" x="140" y="66" text-anchor="middle">BOUNDARY</text>
+      <line class="s-bnd" x1="140" y1="76" x2="140" y2="214"></line>
+      <text class="s-k" x="146" y="106">INTERFACE</text>
+      <circle class="s-dot" cx="140" cy="120" r="4.5"></circle>
+      <circle class="s-dot" cx="140" cy="168" r="4.5"></circle>
+      <text class="s-s" x="146" y="137">web shop</text>
+      <text class="s-s" x="146" y="183">mobile app</text>
+      <path class="s-line" d="M145 120 L196 120 C212 120 212 150 226 150"></path>
+      <path class="s-line" d="M145 168 L196 168 C212 168 212 180 226 180"></path>
+      <rect class="s-frame" x="212" y="10" width="566" height="238" rx="4"></rect>
+      <text class="s-k" x="228" y="30">PROVIDER</text>
+      <text class="s-n" x="228" y="48">Store</text>
+      <text class="s-s" x="228" y="64">Home goods, sold online</text>
+      <text class="s-h" x="228" y="94">What shoppers can do</text>
+      <text class="s-h" x="424" y="94">What they act on</text>
+      <line class="s-div" x1="600" y1="80" x2="600" y2="236"></line>
+      <text class="s-h" x="616" y="94">What the Store is made of</text>
+      <rect class="s-group" x="226" y="104" width="180" height="130" rx="4"></rect>
+      <text class="s-k" x="238" y="119">CAPABILITIES</text>
       {
-        capabilities.map((name, i) => (
+        capabilities.map(([name, y]) => (
           <g>
-            <rect class="s-chip" x="248" y={132 + i * 26} width="170" height="20" rx="2" />
-            <text class="s-c" x="256" y={146 + i * 26}>
+            <rect class="s-chip" x="236" y={y - 10} width="160" height="20" rx="2" />
+            <text class="s-c" x="244" y={y + 4}>
               {name}
             </text>
           </g>
         ))
       }
-      <rect class="s-comp" x="478" y="106" width="226" height="86" rx="4"></rect>
-      <text class="s-k" x="490" y="122">COMPONENT</text>
-      <text class="s-n" x="490" y="140">Storefront</text>
-      <text class="s-k" x="490" y="160">RESOURCES</text>
+      <rect class="s-group" x="424" y="104" width="160" height="130" rx="4"></rect>
+      <text class="s-k" x="436" y="119">RESOURCES</text>
       {
-        storefront.map(([name, x, w]) => (
+        resources.map(([name, y]) => (
           <g>
-            <rect class="s-chip" x={x} y="166" width={w} height="16" rx="2" />
-            <text class="s-r" x={x + 6} y="177">
+            <rect class="s-chip" x="434" y={y - 10} width="140" height="20" rx="2" />
+            <text class="s-r" x="442" y={y + 3}>
               {name}
             </text>
           </g>
         ))
       }
-      <line class="s-line" x1="591" y1="192" x2="591" y2="206"></line>
-      <rect class="s-comp" x="478" y="206" width="226" height="54" rx="4"></rect>
-      <text class="s-k" x="490" y="222">COMPONENT</text>
-      <text class="s-n" x="490" y="240">Payments</text>
-      <rect class="s-chip" x="600" y="229" width="50" height="16" rx="2"></rect>
-      <text class="s-r" x="606" y="240">Charge</text>
-      <line class="s-line" x1="591" y1="260" x2="591" y2="272"></line>
-      <rect class="s-out" x="478" y="272" width="226" height="30" rx="4"></rect>
-      <text class="s-k" x="490" y="285">OUTSIDE SERVICE</text>
-      <text class="s-c" x="490" y="297">Card network</text>
+      {acts.map(([a, b]) => <path class="s-line" d={`M396 ${a} C415 ${a} 415 ${b} 434 ${b}`} />)}
+      <rect class="s-group" x="614" y="104" width="150" height="130" rx="4"></rect>
+      <text class="s-k" x="626" y="119">COMPONENTS</text>
+      <rect class="s-comp" x="624" y="128" width="130" height="34" rx="4"></rect>
+      <text class="s-n" x="636" y="150">Storefront</text>
+      {resources.map(([, y]) => <path class="s-line" d={`M574 ${y} C600 ${y} 600 145 624 145`} />)}
+      <line class="s-line" x1="689" y1="162" x2="689" y2="190"></line>
+      <line class="s-bnd" x1="671" y1="176" x2="707" y2="176"></line>
+      <circle class="s-dot" cx="689" cy="176" r="4"></circle>
+      <rect class="s-comp" x="624" y="190" width="130" height="34" rx="4"></rect>
+      <text class="s-n" x="636" y="212">Payments</text>
       {
         terms.map(([, [x, y]], i) => (
           <g class="s-mk">
@@ -178,6 +192,12 @@ const storefront = [
     fill: var(--bm-fg);
     font-family: var(--__sl-font);
     font-size: 12.5px;
+    font-weight: 600;
+  }
+  .s-h {
+    fill: var(--bm-fg);
+    font-family: var(--__sl-font);
+    font-size: 11px;
     font-weight: 600;
   }
   .s-s {
