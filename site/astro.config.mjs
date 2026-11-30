@@ -6,6 +6,7 @@ import { defineConfig } from "astro/config";
 const plugin = JSON.parse(readFileSync(new URL("../.claude-plugin/plugin.json", import.meta.url), "utf8"));
 
 export default defineConfig({
+  site: "https://boundary-map.meaningfool.net",
   vite: {
     define: {
       __VERSION__: JSON.stringify(plugin.version),

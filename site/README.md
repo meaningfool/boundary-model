@@ -9,7 +9,8 @@ npm run dev
 
 - `npm run dev` serves the site locally, and `npm run build` writes it to `dist/`. Both first draw the maps page 05 links to, with `scripts/draw-maps.mjs`.
 - `npm run check` checks the types in the site's components and pages.
-- `npm run deploy` builds the site and deploys it with Wrangler, to the Worker named in `wrangler.jsonc`.
+- `npm run deploy` builds the site and deploys it with Wrangler, to the Worker named in `wrangler.jsonc`, served at https://boundary-map.meaningfool.net.
+- `.github/workflows/site.yml`, at the repository root, deploys every push to `main` that touches the site or the skills. Pull requests only build and check the deploy. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 - `npm run review` builds a preview for review in a claude.ai artifact, with a toolbar to edit text and leave notes on the pages. See [review/README.md](review/README.md).
 
 ## Where things are
