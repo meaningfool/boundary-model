@@ -2,6 +2,8 @@
 
 Agent skills that give a coding agent a map of your system as the people and systems using it see it: who uses it, for what, and through which interfaces. The agent builds the map from your code, keeps it current, and uses it with you to explore and propose changes before any code is written.
 
+Read the documentation at [boundary-map.meaningfool.net](https://boundary-map.meaningfool.net).
+
 ![A boundary map of an example online store, drawn by visualize-boundaries. The Shopper uses the Store through the web shop and the mobile app. The Store offers Shop and See loyalty balance, and relies on two components, Storefront and Payments, and on an outside service, the Card network.](docs/example/store-map.png)
 
 *An example map, drawn by `visualize-boundaries`: an online store, opened one level.*

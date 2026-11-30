@@ -1,0 +1,353 @@
+---
+// Page 03: boundary map maintenance as one vertical flow, drawn like the flow from idea to spec above it. It
+// starts from the code, and each step names the skill that does it and shows what it gives: a
+// draft map, a review question, and the map changes an update finds. The example is the Store.
+---
+
+<div class="flow not-content">
+  <ol>
+    <li class="fstep">
+      <span class="fdot open" aria-hidden="true"></span>
+      <h3>Start from your code</h3>
+      <p class="fsub">A repository, with whatever documentation it has.</p>
+      <div class="fvis tree" aria-label="The Store's repository: web, app, storefront, payments and docs folders.">
+        <span class="root">store/</span>
+        <span>web/</span>
+        <span>app/</span>
+        <span>storefront/</span>
+        <span>payments/</span>
+        <span>docs/</span>
+      </div>
+    </li>
+    <li class="fstep">
+      <span class="fdot" aria-hidden="true">1</span>
+      <h3>Draft a map from the code</h3>
+      <p class="fsub"><code>extract-boundaries</code> reads the code one level at a time, checks each <code>boundary</code> against it, and drafts the map.</p>
+      <div class="fvis card">
+        <span class="klab">Map <span class="tag">DRAFT</span></span>
+        <svg viewBox="0 0 440 92" role="img" aria-label="A draft map: the Shopper uses the Store, which holds Storefront and Payments.">
+          <rect class="box" x="0.5" y="24" width="96" height="40" rx="4" />
+          <text class="k" x="10" y="40">CONSUMER</text>
+          <text class="n" x="10" y="56">Shopper</text>
+          <path class="line" d="M97 44 L136 44" />
+          <line class="bnd" x1="136" y1="14" x2="136" y2="74" />
+          <circle class="dot" cx="136" cy="44" r="4" />
+          <path class="line" d="M140 44 L176 44" />
+          <rect class="frame" x="176" y="0.5" width="262" height="90" rx="4" />
+          <text class="k" x="190" y="18">PROVIDER</text>
+          <text class="n" x="190" y="34">Store</text>
+          <rect class="comp" x="190" y="46" width="112" height="30" rx="3" />
+          <text class="c" x="200" y="65">Storefront</text>
+          <rect class="comp" x="312" y="46" width="112" height="30" rx="3" />
+          <text class="c" x="322" y="65">Payments</text>
+        </svg>
+        <p class="cite">Each part cites its files: <code>storefront/checkout.ts</code>, <code>payments/charge.ts</code></p>
+      </div>
+    </li>
+    <li class="fstep">
+      <span class="fdot" aria-hidden="true">2</span>
+      <h3>Review it with you, screen by screen</h3>
+      <p class="fsub"><code>review-boundaries</code> shows one screen at a time and asks a few short questions, each with a suggestion. The map is saved when the review ends.</p>
+      <div class="fvis card ask">
+        <span class="klab">Level 2 · Question 1 of 3</span>
+        <p class="q">Is Payments one component, or two: running charges and scoring fraud?</p>
+        <p class="s"><span class="tag">SUGGESTED</span>Two. Fraud check alone decides a payment's score.</p>
+      </div>
+    </li>
+    <li class="fstep">
+      <span class="fdot" aria-hidden="true">3</span>
+      <h3>Bring it up to date after changes land</h3>
+      <p class="fsub"><code>update-boundaries</code> sorts the files changed since the map's revision by the part of the map they touch, and you review only what changed.</p>
+      <div class="fvis upd">
+        <div class="card">
+          <span class="klab">Changed files</span>
+          <ul class="files">
+            <li><span class="part">Payments</span><code>payments/gift-cards.ts</code><span class="added">added</span></li>
+            <li><span class="part">Payments</span><code>payments/charge.ts</code></li>
+            <li><span class="part">Storefront</span><code>storefront/checkout.ts</code></li>
+          </ul>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="card">
+          <span class="klab">Map changes</span>
+          <ul class="changes">
+            <li><span class="tag new">NEW</span><span class="kind">component</span><b>Gift cards</b></li>
+            <li><span class="tag mod">MODIFIED</span><span class="kind">capability</span><b>Charge order</b></li>
+            <li><span class="tag mod">MODIFIED</span><span class="kind">capability</span><b>Place order</b></li>
+          </ul>
+        </div>
+      </div>
+    </li>
+  </ol>
+</div>
+
+<style>
+  .flow {
+    position: relative;
+    margin-top: 20px;
+    padding-left: 36px;
+  }
+  .flow::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    bottom: 26px;
+    width: 2px;
+    background: linear-gradient(var(--bm-line2), var(--bm-accent));
+  }
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  p {
+    margin: 0;
+  }
+  .fstep {
+    position: relative;
+    padding-bottom: 26px;
+  }
+  .fstep:last-child {
+    padding-bottom: 0;
+  }
+  .fdot {
+    position: absolute;
+    left: -36px;
+    top: 1px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bm-fg);
+    color: var(--bm-bg);
+    font-family: var(--__sl-font-mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .fdot.open {
+    border: 1.5px solid var(--bm-fg3);
+    background: var(--bm-bg);
+  }
+  h3 {
+    margin: 0;
+    color: var(--bm-fg);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .fsub {
+    max-width: 600px;
+    margin-top: 4px;
+    color: var(--bm-fg2);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .fsub code,
+  .cite code,
+  .files code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.9em;
+  }
+  .fvis {
+    margin-top: 10px;
+  }
+  .klab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--bm-fg3);
+    font-family: var(--__sl-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 4px;
+    border: 1px solid var(--bm-line2);
+    border-radius: 3px;
+    color: var(--bm-fg);
+    font-family: var(--__sl-font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    line-height: 14px;
+    vertical-align: 1px;
+  }
+  .klab .tag {
+    margin: 0;
+    border-style: dashed;
+    color: var(--bm-fg2);
+  }
+  .tag.new {
+    border-color: transparent;
+    background: var(--bm-new-bg);
+    color: var(--bm-new-fg);
+  }
+  .tag.mod {
+    border-color: transparent;
+    background: var(--bm-mod-bg);
+    color: var(--bm-mod-fg);
+  }
+  .card {
+    padding: 10px 12px 12px;
+    border: 1px solid var(--bm-line2);
+    border-radius: 8px;
+    background: var(--bm-bg);
+  }
+  .tree {
+    display: inline-grid;
+    padding: 10px 16px 10px 12px;
+    border: 1px solid var(--bm-line);
+    border-radius: 8px;
+    color: var(--bm-fg2);
+    font-family: var(--__sl-font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .tree span:not(.root) {
+    padding-left: 16px;
+  }
+  .tree .root {
+    color: var(--bm-fg);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+  }
+  .box {
+    fill: var(--bm-bg);
+    stroke: var(--bm-line2);
+  }
+  .frame {
+    fill: none;
+    stroke: var(--bm-fg);
+    stroke-width: 1.3;
+  }
+  .comp {
+    fill: var(--bm-bg);
+    stroke: var(--bm-fg2);
+    stroke-width: 1.1;
+  }
+  .line {
+    fill: none;
+    stroke: var(--bm-fg4);
+  }
+  .bnd {
+    stroke: var(--bm-fg);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .dot {
+    fill: var(--bm-bg);
+    stroke: var(--bm-fg);
+    stroke-width: 1.5;
+  }
+  .k {
+    fill: var(--bm-fg3);
+    font-family: var(--__sl-font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+  .n {
+    fill: var(--bm-fg);
+    font-family: var(--__sl-font);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .c {
+    fill: var(--bm-fg);
+    font-family: var(--__sl-font);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .cite {
+    margin-top: 8px;
+    color: var(--bm-fg3);
+    font-size: 12.5px;
+  }
+  .ask {
+    max-width: 520px;
+  }
+  .q {
+    color: var(--bm-fg);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .s {
+    margin-top: 8px;
+    color: var(--bm-fg2);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .upd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+  }
+  .arrow {
+    color: var(--bm-fg3);
+    font-family: var(--__sl-font-mono);
+  }
+  .files,
+  .changes {
+    display: grid;
+    gap: 6px;
+  }
+  .files li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    color: var(--bm-fg);
+    font-size: 12.5px;
+  }
+  .part {
+    min-width: 72px;
+    color: var(--bm-fg3);
+    font-size: 11.5px;
+  }
+  .added {
+    color: var(--bm-new-fg);
+    font-family: var(--__sl-font-mono);
+    font-size: 10.5px;
+  }
+  .changes li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    color: var(--bm-fg);
+    font-size: 12.5px;
+  }
+  .changes .tag {
+    margin-right: 0;
+  }
+  .kind {
+    color: var(--bm-fg3);
+    font-family: var(--__sl-font-mono);
+    font-size: 10.5px;
+  }
+  .changes b {
+    font-weight: 500;
+  }
+  @media (max-width: 40rem) {
+    .upd {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .arrow {
+      transform: rotate(90deg);
+      justify-self: start;
+      margin-left: 12px;
+    }
+  }
+</style>

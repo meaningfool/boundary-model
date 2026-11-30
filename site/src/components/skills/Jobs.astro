@@ -1,0 +1,135 @@
+---
+// Page 03: the nine skills at a glance. On top, the two skills every other one relies on. Below,
+// the skills that take an idea to a spec, the main purpose, as a pipeline (Pipeline.astro); and,
+// beside it, the optional skills that keep a boundary map of the system, each with what it does.
+// Each skill's name links to its SKILL.md at the released version.
+import Pipeline from "./Pipeline.astro";
+
+const url = (name: string) => `https://github.com/meaningfool/boundary-model/blob/v${__VERSION__}/skills/${name}/SKILL.md`;
+const maintenance = [
+  ["extract-boundaries", "Drafts a map of your system from its code."],
+  ["review-boundaries", "Reviews the map with you, screen by screen."],
+  ["update-boundaries", "Brings the map up to date after the code changes."],
+];
+const shared = [
+  ["use-boundary-model", "The boundary model and the map format, which every other skill loads."],
+  ["visualize-boundaries", "Draws a map as a page or as images, when another skill needs it."],
+];
+---
+
+<div class="jobs not-content">
+  <div class="shared">
+    <span class="klab">Under every skill</span>
+    <ul>
+      {
+        shared.map(([name, about]) => (
+          <li>
+            <a class="skill" href={url(name)}>
+              <code>{name}</code>
+            </a>
+            <span>{about}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="job main">
+    <span class="klab">From idea to spec</span>
+    <Pipeline full />
+  </div>
+  <div class="job">
+    <span class="klab">Boundary map maintenance <span class="opt">(optional)</span></span>
+    <ul class="list">
+      {
+        maintenance.map(([name, about]) => (
+          <li>
+            <a class="skill" href={url(name)}>
+              <code>{name}</code>
+            </a>
+            <span>{about}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .jobs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .shared,
+  .job {
+    padding: 14px 16px 16px;
+    border: 1px solid var(--bm-line);
+    border-radius: 12px;
+  }
+  .shared {
+    grid-column: 1 / -1;
+    background: var(--bm-panel);
+  }
+  .klab {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--bm-fg);
+    font-family: var(--__sl-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .opt {
+    color: var(--bm-fg3);
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shared ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+  .shared li,
+  .list li {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+    color: var(--bm-fg2);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .list {
+    display: grid;
+    gap: 14px;
+  }
+  .skill {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--bm-fg3);
+    border-radius: 6px;
+    background: var(--bm-bg);
+    text-decoration: none;
+  }
+  .skill:hover {
+    border-color: var(--bm-accent);
+  }
+  .skill code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bm-fg);
+    font-family: var(--__sl-font-mono);
+    font-size: 12.5px;
+  }
+  @media (max-width: 40rem) {
+    .jobs,
+    .shared ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

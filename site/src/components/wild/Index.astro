@@ -1,0 +1,145 @@
+---
+// Page 05: one card per mapped project, with a still of the top of its map, what the project is,
+// the revision it was mapped at, the map's size, and a link to the project's page, which shows the
+// map in a frame. Only the stills load with this page; a map loads when someone opens it.
+import { Image } from "astro:assets";
+import { wild } from "../../../scripts/wild.mjs";
+import { inline } from "../inline";
+
+const stills = import.meta.glob<{ default: ImageMetadata }>("../../assets/wild/*.webp", { eager: true });
+const still = (slug: string) => stills[`../../assets/wild/${slug}.webp`].default;
+---
+
+<ul class="wild not-content">
+  {
+    wild.map((p) => (
+      <li class="card">
+        <Image
+          class="still"
+          src={still(p.slug)}
+          alt={`The top of the ${p.name} map: who uses ${p.name}, and its first provider.`}
+          widths={[340, 680]}
+          sizes="(min-width: 50rem) 330px, 100vw"
+          loading="lazy"
+        />
+        <div class="body">
+          <h3>{p.name}</h3>
+          <p class="about" set:html={inline(p.about)} />
+          <p class="meta">
+            <a href={`https://github.com/${p.repo}`}>{p.repo}</a>
+            {p.note && <span>, {p.note}</span>}
+            <span> at </span>
+            <code>{p.revision}</code>
+          </p>
+          <p class="size">
+            {p.levels} levels · {p.components} components · {p.boundaries} boundaries
+          </p>
+          <a class="open" href={`/in-the-wild/${p.slug}/`}>
+            Open the map<span class="sr-only"> of {p.name}</span>
+          </a>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .wild {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--bm-line);
+    border-radius: 12px;
+  }
+  .still {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--bm-line);
+  }
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 16px;
+  }
+  h3 {
+    margin: 0;
+    color: var(--bm-fg);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  p {
+    margin: 0;
+  }
+  .about {
+    color: var(--bm-fg2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .about :global(code),
+  .meta code {
+    padding: 0.05em 0.3em;
+    border: 1px solid var(--bm-line);
+    border-radius: 4px;
+    background: var(--bm-panel);
+    color: var(--bm-fg);
+    font-family: var(--__sl-font-mono);
+    font-size: 0.86em;
+  }
+  .meta {
+    margin-top: 4px;
+    color: var(--bm-fg3);
+    font-size: 13px;
+  }
+  .meta a {
+    color: var(--bm-fg);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--bm-accent) 55%, transparent);
+    text-underline-offset: 3px;
+  }
+  .meta a:hover {
+    text-decoration-color: var(--bm-accent);
+  }
+  .size {
+    color: var(--bm-fg3);
+    font-family: var(--__sl-font-mono);
+    font-size: 11.5px;
+  }
+  .open {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    margin-top: auto;
+    padding: 7px 12px;
+    border: 1px solid var(--bm-line2);
+    border-radius: 8px;
+    color: var(--bm-fg);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .body .open {
+    margin-top: 10px;
+  }
+  .open:hover {
+    border-color: var(--bm-accent);
+    color: var(--bm-accent);
+  }
+  @media (max-width: 40rem) {
+    .wild {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

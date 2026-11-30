@@ -1,0 +1,86 @@
+---
+// A project page's map: where the map comes from and how big it is, a link to the map on its own,
+// and the map itself in a frame. The frame spreads beyond the text column on wide screens, as wide
+// as the space beside the sidebar allows, and the map scrolls inside it.
+import type { wild } from "../../../scripts/wild.mjs";
+
+interface Props {
+  project: (typeof wild)[number];
+}
+const { project: p } = Astro.props;
+const src = `/maps/${p.slug}/`;
+---
+
+<figure class="wmap not-content">
+  <div class="meta">
+    <span>
+      <a href={`https://github.com/${p.repo}`}>{p.repo}</a>{p.note && <span>, {p.note}</span>} at <code>{p.revision}</code>
+    </span>
+    <span class="size">{p.levels} levels · {p.components} components · {p.boundaries} boundaries</span>
+    <span class="draft">Draft, not reviewed yet</span>
+    <a class="full" href={src} target="_blank" rel="noopener">Full screen<span class="sr-only">, in a new tab</span> ↗</a>
+  </div>
+  <div class="frame">
+    <iframe src={src} title={`The ${p.name} boundary map`}></iframe>
+  </div>
+</figure>
+
+<style>
+  .wmap {
+    margin: 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 0 2px 12px;
+    color: var(--bm-fg3);
+    font-size: 13px;
+  }
+  .meta a {
+    color: var(--bm-fg);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--bm-accent) 55%, transparent);
+    text-underline-offset: 3px;
+  }
+  .meta a:hover {
+    text-decoration-color: var(--bm-accent);
+  }
+  .meta code {
+    padding: 0 0.3em;
+    border: 1px solid var(--bm-line);
+    border-radius: 4px;
+    background: var(--bm-panel);
+    color: var(--bm-fg);
+    font-family: var(--__sl-font-mono);
+    font-size: 11.5px;
+  }
+  .size,
+  .draft {
+    font-family: var(--__sl-font-mono);
+    font-size: 11.5px;
+  }
+  .full {
+    margin-left: auto;
+  }
+  .frame {
+    height: clamp(520px, 78vh, 860px);
+    overflow: hidden;
+    border: 1px solid var(--bm-line);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (min-width: 72rem) {
+    .wmap {
+      --wide: min(70rem, 100vw - var(--sl-sidebar-width) - 4rem);
+      margin-inline: calc((100% - var(--wide)) / 2);
+    }
+  }
+</style>
