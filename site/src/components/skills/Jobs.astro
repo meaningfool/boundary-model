@@ -41,7 +41,11 @@ const shared = [
   <div class="job main">
     <span class="klab">From idea to spec</span>
     <ol class="pipe">
-      <li class="io">Your idea <span class="opt">(and the boundary map, if you have one)</span></li>
+      <li class="inputs">
+        <span class="in">Your idea</span>
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="in">(optional) Boundary map</span>
+      </li>
       {
         pipeline.map(([name, out]) => (
           <>
@@ -162,18 +166,37 @@ const shared = [
     font-weight: 500;
     line-height: 1.45;
   }
-  .io:first-child {
-    margin-left: 0;
-    padding: 0 0 8px;
-    border-left: 0;
+  /* Two inputs: each drops a line onto the first skill's box, which is wide enough to take both. */
+  .inputs {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 12px;
   }
-  .io:first-child::before {
+  .in {
+    position: relative;
+    color: var(--bm-fg);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .in::after {
     content: "";
     position: absolute;
     left: 18px;
-    bottom: 0;
-    height: 8px;
+    top: 100%;
+    height: 12px;
+    margin-top: 2px;
     border-left: 1px solid var(--bm-fg4);
+  }
+  .in:last-child::after {
+    left: 60%;
+  }
+  .plus {
+    color: var(--bm-fg3);
+    font-size: 14px;
+  }
+  .inputs + .step .skill {
+    min-width: 250px;
   }
   .io:last-child {
     padding-bottom: 0;
