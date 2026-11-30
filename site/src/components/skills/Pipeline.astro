@@ -96,10 +96,11 @@ const steps = [
     font-family: var(--__sl-font-mono);
     font-size: 12.5px;
   }
-  /* The inputs drop a line each onto the first skill's box, which is wide enough to take both. */
+  /* The inputs drop a line each onto the first skill's box, which is wide enough to take both. They
+     sit on the bottom of their row, so each line runs from just under its input to the box's edge. */
   .inputs {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     gap: 10px;
     padding-bottom: 12px;
   }
@@ -113,9 +114,8 @@ const steps = [
     content: "";
     position: absolute;
     left: 18px;
-    top: 100%;
-    height: 12px;
-    margin-top: 2px;
+    top: calc(100% + 2px);
+    height: 10px;
     border-left: 1px solid var(--bm-fg4);
   }
   .in:last-child:not(:first-child)::after {
@@ -141,15 +141,17 @@ const steps = [
     font-weight: 500;
     line-height: 1.45;
   }
+  /* The last output has no line beside it, only a stub from the box above. Its border stays,
+     unseen, so its text lines up with the others. */
   .io:last-child {
     position: relative;
     padding-bottom: 0;
-    border-left: 0;
+    border-left-color: transparent;
   }
   .io:last-child::before {
     content: "";
     position: absolute;
-    left: 0;
+    left: -1px;
     top: 0;
     height: 8px;
     border-left: 1px solid var(--bm-fg4);
