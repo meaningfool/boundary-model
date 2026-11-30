@@ -86,7 +86,7 @@ for (const file of files(build)) {
   let s = readFileSync(file, "utf8");
   s = s
     .replace(/(href|src)="\/"/g, (_, a) => `${a}="${rel("index.html")}"`)
-    .replace(/(href|src|content)="\/(?!\/)([^"]*)"/g, (_, a, p) => `${a}="${rel(a === "href" ? pageFile(p) : p)}"`)
+    .replace(/(href|src|content)="\/(?!\/)([^"]*)"/g, (_, a, p) => `${a}="${rel(a === "href" || p.endsWith("/") ? pageFile(p) : p)}"`)
     .replace(/url\(\/(?!\/)([^)]*)\)/g, (_, p) => `url(${rel(p)})`)
     .replace(/(<a [^>]*href="[^"]*maps\/[^"]*") target="_blank" rel="noopener"/g, "$1")
     .replace(/, in a new tab</g, "<");

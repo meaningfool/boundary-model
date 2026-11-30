@@ -19,7 +19,7 @@ npm run dev
 - `src/components/`: the figures of each page, in a folder per page (`home/`, `model/`, `skills/`), and page 05's map frame and sketch.
 - `src/styles/theme.css`: the colours, type and spacing, for light and dark.
 - `maps/`: draft maps of open-source projects, for page 05, In the wild, and `store/`, the Store's map, which no page draws now. See `maps/README.md`.
-- `scripts/wild.mjs` lists page 05's projects. `scripts/draw-maps.mjs` draws each one into `public/maps/<slug>/`, which Git ignores; edit the map, never the drawn page. `scripts/shoot-wild.mjs` takes each card's still into `src/assets/wild/`: run it by hand when a map changes, since it needs Chrome.
+- `scripts/wild.mjs` lists page 05's projects, and `src/pages/in-the-wild/[slug].astro` gives each one a page. `scripts/draw-maps.mjs` draws each one into `public/maps/<slug>/`, which Git ignores; edit the map, never the drawn page. `scripts/shoot-wild.mjs` takes each card's still into `src/assets/wild/`: run it by hand when a map changes, since it needs Chrome.
 - `review/`: the review preview's build, overlay and scripts.
 - `prototypes/`: throwaway prototypes from the design work. Remove the folder before the website pull request merges.
 

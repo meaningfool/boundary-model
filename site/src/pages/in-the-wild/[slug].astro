@@ -1,0 +1,22 @@
+---
+// Page 05's project pages: one per map in scripts/wild.mjs, with the site's sidebar, the project's
+// name as title, what it is as lede, and its map in a frame. Previous and next go through the
+// projects in the index's order.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import WildMap from "../../components/wild/Map.astro";
+import { wild } from "../../../scripts/wild.mjs";
+
+export function getStaticPaths() {
+  return wild.map((_, i) => ({ params: { slug: wild[i].slug }, props: { i } }));
+}
+
+const { i } = Astro.props;
+const project = wild[i];
+const page = (p: (typeof wild)[number]) => ({ link: `/in-the-wild/${p.slug}/`, label: p.name });
+const prev = i > 0 ? page(wild[i - 1]) : { link: "/in-the-wild/", label: "In the wild" };
+const next = i < wild.length - 1 ? page(wild[i + 1]) : false;
+---
+
+<StarlightPage frontmatter={{ title: project.name, description: project.about, prev, next }}>
+  <WildMap project={project} />
+</StarlightPage>

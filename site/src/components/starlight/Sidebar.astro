@@ -1,10 +1,14 @@
 ---
 // One numbered list of pages, then GitHub, the version and the licence at the foot. The logo heads
-// the sidebar on wide screens; on narrow ones the top bar holds it and this becomes the menu.
+// the sidebar on wide screens; on narrow ones the top bar holds it and this becomes the menu. While
+// a reader is on page 05, In the wild, or one of its project pages, the projects show under it.
+import { wild } from "../../../scripts/wild.mjs";
 import SiteTitle from "./SiteTitle.astro";
 
 const { sidebar } = Astro.locals.starlightRoute;
 const pages = sidebar.flatMap((entry) => (entry.type === "link" ? [entry] : []));
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const inWild = path.startsWith("/in-the-wild/");
 const repo = "https://github.com/meaningfool/boundary-model";
 ---
 
@@ -14,10 +18,21 @@ const repo = "https://github.com/meaningfool/boundary-model";
     {
       pages.map((page, i) => (
         <li>
-          <a href={page.href} aria-current={page.isCurrent ? "page" : undefined}>
+          <a href={page.href} aria-current={page.isCurrent ? "page" : undefined} data-open={inWild && page.href === "/in-the-wild/" ? "" : undefined}>
             <span class="n">{String(i + 1).padStart(2, "0")}</span>
             <span>{page.label}</span>
           </a>
+          {inWild && page.href === "/in-the-wild/" && (
+            <ul class="sub">
+              {wild.map((p) => (
+                <li>
+                  <a href={`/in-the-wild/${p.slug}/`} aria-current={path === `/in-the-wild/${p.slug}/` ? "page" : undefined}>
+                    {p.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))
     }
@@ -72,6 +87,33 @@ const repo = "https://github.com/meaningfool/boundary-model";
   }
   [aria-current="page"] .n {
     color: var(--bm-accent);
+  }
+  .pages a[data-open]:not([aria-current]) {
+    color: var(--bm-fg);
+  }
+  .sub {
+    display: grid;
+    gap: 1px;
+    margin: 2px 0 6px 38px;
+    padding: 0;
+    list-style: none;
+  }
+  .sub a {
+    display: block;
+    padding: 3px 0 3px 12px;
+    border-left: 1px solid var(--bm-line);
+    color: var(--bm-fg2);
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  .sub a:hover {
+    color: var(--bm-fg);
+  }
+  .sub a[aria-current="page"] {
+    border-left-color: var(--bm-accent);
+    color: var(--bm-accent);
+    font-weight: 500;
   }
   .foot {
     display: grid;

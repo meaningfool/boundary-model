@@ -4,7 +4,9 @@
 import { inline, titleTerms } from "../inline";
 const { entry, sidebar } = Astro.locals.starlightRoute;
 const pages = sidebar.filter((e) => e.type === "link");
-const index = pages.findIndex((e) => e.isCurrent);
+// A project page of In the wild is not in the sidebar's list, so it takes its section's number.
+const path = Astro.url.pathname;
+const index = pages.findIndex((e) => e.isCurrent || (e.href !== "/" && path.startsWith(e.href)));
 ---
 
 {index >= 0 && <p class="eyebrow">{String(index + 1).padStart(2, "0")}</p>}

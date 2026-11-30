@@ -1,7 +1,7 @@
 ---
 // Page 05: one card per mapped project, with a still of the top of its map, what the project is,
-// the revision it was mapped at, the map's size, and a link that opens the map on a page of its
-// own. Only the stills load with this page; a map loads when someone opens it.
+// the revision it was mapped at, the map's size, and a link to the project's page, which shows the
+// map in a frame. Only the stills load with this page; a map loads when someone opens it.
 import { Image } from "astro:assets";
 import { wild } from "../../../scripts/wild.mjs";
 import { inline } from "../inline";
@@ -34,12 +34,8 @@ const still = (slug: string) => stills[`../../assets/wild/${slug}.webp`].default
           <p class="size">
             {p.levels} levels · {p.components} components · {p.boundaries} boundaries
           </p>
-          <a class="open" href={`/maps/${p.slug}/`} target="_blank" rel="noopener">
-            Open the map
-            <span class="sr-only">of {p.name}, in a new tab</span>
-            <svg viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" />
-            </svg>
+          <a class="open" href={`/in-the-wild/${p.slug}/`}>
+            Open the map<span class="sr-only"> of {p.name}</span>
           </a>
         </div>
       </li>
@@ -140,15 +136,6 @@ const still = (slug: string) => stills[`../../assets/wild/${slug}.webp`].default
   .open:hover {
     border-color: var(--bm-accent);
     color: var(--bm-accent);
-  }
-  .open svg {
-    width: 11px;
-    height: 11px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   @media (max-width: 40rem) {
     .wild {
