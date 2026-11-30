@@ -1,11 +1,12 @@
 ---
-// Page 01: boundaries level by level, as a drill-down. Each level opens the provider above it. Each
+// Page 01: boundaries level by level, as a drill-down, below the Store figure and drawn at its
+// scale, with the same type sizes. Each level opens the provider above it. Each
 // white dot on a boundary is an interface: two at level 1, one at level 2.
 ---
 
 <figure class="cmodel not-content">
   <div class="scrollx">
-    <svg viewBox="0 0 680 366" role="img" aria-label="Level 1: a user reaches your system through two interfaces on the external boundary, and your system holds components A, B and C. Opening your system shows level 2: component A uses component B through one interface on an internal boundary, and B holds B1 and B2. Opening B shows level 3, faded: B1 uses B2 across another internal boundary.">
+    <svg viewBox="-50 0 780 366" role="img" aria-label="Level 1: a user reaches your system through two interfaces on the external boundary, and your system holds components A, B and C. Opening your system shows level 2: component A uses component B through one interface on an internal boundary, and B holds B1 and B2. Opening B shows level 3, faded: B1 uses B2 across another internal boundary.">
       <text class="m-kb" x="0" y="11">LEVEL 1 · EXTERNAL BOUNDARY</text>
       <rect class="m-box" x="0.5" y="26" width="100" height="58" rx="6"></rect>
       <text class="m-k" x="12" y="43">CONSUMER</text>
@@ -61,8 +62,8 @@
 
 <style>
   .cmodel {
-    margin: 26px 0 0;
-    padding: 18px 16px 12px;
+    margin: 18px 0 0;
+    padding: 16px 16px 14px;
     border: 1px solid var(--bm-line);
     border-radius: 12px;
   }
@@ -72,7 +73,7 @@
   svg {
     display: block;
     width: 100%;
-    min-width: 520px;
+    min-width: 560px;
     height: auto;
   }
   .m-box {
@@ -121,19 +122,19 @@
   .m-kb {
     fill: var(--bm-fg);
     font-family: var(--__sl-font-mono);
-    font-size: 9px;
+    font-size: 8.5px;
     letter-spacing: 0.08em;
   }
   .m-n {
     fill: var(--bm-fg);
     font-family: var(--__sl-font);
-    font-size: 14px;
+    font-size: 12.5px;
     font-weight: 600;
   }
   .m-c {
     fill: var(--bm-fg2);
     font-family: var(--__sl-font-mono);
-    font-size: 10px;
+    font-size: 10.5px;
     text-anchor: middle;
   }
   .m-person {
