@@ -7,8 +7,12 @@ import SiteTitle from "./SiteTitle.astro";
 
 const { sidebar } = Astro.locals.starlightRoute;
 const pages = sidebar.flatMap((entry) => (entry.type === "link" ? [entry] : []));
-const path = Astro.url.pathname.replace(/\/?$/, "/");
+// Paths compare without ".html" or a trailing "index", so the review build, which writes pages as
+// files, matches too.
+const norm = (p: string) => p.replace(/(\/index)?\.html$/, "").replace(/\/?$/, "/");
+const path = norm(Astro.url.pathname);
 const inWild = path.startsWith("/in-the-wild/");
+const isWild = (href: string) => norm(href) === "/in-the-wild/";
 const repo = "https://github.com/meaningfool/boundary-model";
 ---
 
@@ -18,11 +22,11 @@ const repo = "https://github.com/meaningfool/boundary-model";
     {
       pages.map((page, i) => (
         <li>
-          <a href={page.href} aria-current={page.isCurrent ? "page" : undefined} data-open={inWild && page.href === "/in-the-wild/" ? "" : undefined}>
+          <a href={page.href} aria-current={page.isCurrent ? "page" : undefined} data-open={inWild && isWild(page.href) ? "" : undefined}>
             <span class="n">{String(i + 1).padStart(2, "0")}</span>
             <span>{page.label}</span>
           </a>
-          {inWild && page.href === "/in-the-wild/" && (
+          {inWild && isWild(page.href) && (
             <ul class="sub">
               {wild.map((p) => (
                 <li>
