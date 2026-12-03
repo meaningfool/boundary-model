@@ -13,7 +13,7 @@ Help the user compare viable slicing strategies for a change.
 - Present 2-3 distinct slicing strategies. Always include at least one vertical strategy. Keep only options that differ in how they divide the work, not merely in ordering or bundle size.
 - When the change is described as boundary changes, slice along them: each slice implements whole boundary changes, and describe each slice with the `boundary model` defined in the `use-boundary-model` skill. Split a boundary change only when it is too large, by its capabilities, resources, or interfaces, and say so.
 - Name any slicing smells present in each option and explain what causes them.
-- Compare the tradeoff the user is choosing, and end with a recommendation.
+- Compare the tradeoff across options and end by recommending one option, stating the deciding reason to pick it over the others.
 
 ## Vocabulary
 
@@ -33,9 +33,15 @@ Help the user compare viable slicing strategies for a change.
 
 Tradeoff: [In 3 sentences max: the main benefit and the main drawback of this option compared to the other options.]
 
+Smells: [Each slicing smell present in this option and what causes it, or None.]
+
 1. Slice name: [what a person or agent can observe once it lands]
    - Boundary changes: [the boundary changes implemented in this slice, when the change has them]
 2. ...
+
+## Recommendation
+
+Recommend [Option X]: [the deciding reason to pick it over the other options].
 ```
 
 ## Record Decisions
