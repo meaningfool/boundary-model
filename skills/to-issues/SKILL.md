@@ -1,11 +1,11 @@
 ---
 name: to-issues
-description: Create GitHub issues from planning material, each with its proof of done. Use when slices or changes are ready to publish and the user wants optional parent grouping, expected behavior, context and decisions, and a proof of done.
+description: Create issues from planning material, each with its proof of done. Use when slices or changes are ready to publish and the user wants optional parent grouping, expected behavior, context and decisions, and a proof of done.
 ---
 
 # To Issues
 
-Turn planning material into GitHub issues, one per slice or change, with or without boundary changes.
+Turn planning material into issues in the target repository's tracker, one per slice or change, with or without boundary changes.
 
 Use material whose expected behavior and design decisions are settled, by refinement or because they already were. Do not settle an open one while drafting: ask the user, or list it under `Before Starting` as a decision the issue needs.
 
@@ -26,7 +26,7 @@ Use material whose expected behavior and design decisions are settled, by refine
 - Keep parent issues optional. Use them only when they help group related work or hold shared context.
 - Treat parent issues as containers, not operational work. Do not put verification duties on parent issues.
 - Carry into each issue everything important from the plan, so an agent can implement it without reading the plan.
-- Never put secret values in GitHub issues, comments, docs, or committed files.
+- Never put secret values in issues, comments, docs, or committed files.
 - Use committed language for accepted work: prefer `does`, `does not`, `must`, and `must not`; avoid `should`, `could`, and vague `can` unless describing an optional capability.
 - Remove planning-only identifiers such as `Phase 3A` or `Slice A1` from published issue titles and bodies; they have no meaning without the related plan.
 - Compress as much as you can.
@@ -131,3 +131,4 @@ GOOD:
 1. Draft the parent and every child or standalone issue locally before creating anything.
 2. Review the complete draft set once, for contradictions between issues, Expected Behavior against Context and Decisions, committed language, issue size, dependencies, and whether each proof of done can be run. Fix what you find.
 3. Create the approved issues according to the target repository's issue-tracking conventions.
+4. Where the issue tracker supports native parent-child or blocking relationships, link them natively rather than relying on body text alone. Never move an issue from an existing parent without user approval.
