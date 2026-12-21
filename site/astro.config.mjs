@@ -21,7 +21,29 @@ export default defineConfig({
       // favicon.*, which returned 404 before the icon existed: a browser that remembers the 404
       // would not ask again.
       favicon: "/icon.svg",
-      head: [{ tag: "link", attrs: { rel: "icon", href: "/icon.ico", sizes: "32x32" } }],
+      head: [
+        { tag: "link", attrs: { rel: "icon", href: "/icon.ico", sizes: "32x32" } },
+        { tag: "meta", attrs: { property: "og:image", content: "https://boundary-map.meaningfool.net/share.png" } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        {
+          tag: "meta",
+          attrs: {
+            property: "og:image:alt",
+            content: "Boundary model skills: High-leverage agent chats with a shared map.",
+          },
+        },
+        { tag: "meta", attrs: { name: "twitter:site", content: "@nonils" } },
+        { tag: "meta", attrs: { name: "twitter:creator", content: "@nonils" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: "https://boundary-map.meaningfool.net/share.png" } },
+        {
+          tag: "meta",
+          attrs: {
+            name: "twitter:image:alt",
+            content: "Boundary model skills: High-leverage agent chats with a shared map.",
+          },
+        },
+      ],
       // No search box: the site has six pages.
       pagefind: false,
       // No list of the page's sections, on the right or at the top on phones.
