@@ -10,21 +10,20 @@ Help the user compare viable slicing strategies for a change.
 ## What to do
 
 - Use the user's input: the conversation and/or a designated planning file as the starting point.
-- Present 2-3 distinct slicing strategies. Always include at least one vertical strategy. Keep only options that differ in how they divide the work, not merely in ordering or bundle size.
+- Present 2-3 distinct slicing strategies that differ in how they divide the work, not merely in ordering or bundle size. Always include at least one vertical strategy. When shared internals or breaking contracts call for it, also consider an enabling slice or a parallel change.
 - When the change is described as boundary changes, slice along them: each slice implements whole boundary changes, and describe each slice with the `boundary model` defined in the `use-boundary-model` skill. Split a boundary change only when it is too large, by its capabilities, resources, or interfaces, and say so.
 - Name any slicing smells present in each option and explain what causes them.
 - Compare the tradeoff across options and end by recommending one option, stating the deciding reason to pick it over the others.
 
-## Vocabulary
+## Slicing smells
 
-- **Enabling slice**: establishes or changes an internal boundary, routes current behavior through it, and proves that external behavior stays the same. Watch for infrastructure that has no immediate consumer.
-- **Parallel change**: expands the contract to support the old and new forms, migrates consumers, then removes the old form. Use it when a contract or persisted representation cannot change for every consumer at once.
-- Slicing smells, a reason to question a strategy, not an automatic rejection:
-  - **Heavy first slice**: the first slice contains most of the work or risk because later slices reuse the same underlying change.
-  - **Invalid intermediate state**: the system would be broken, misleading, or unable to meet its contract between slices.
-  - **Duplicate authority**: an intermediate slice leaves two places responsible for the same decision or lifecycle.
-  - **Same final verification**: every slice needs the same full-system check, so the split gives no earlier feedback.
-  - **Verification-only slice**: a slice carries no work of its own, only checks on work from earlier slices; fold those checks into the slice whose work they verify.
+A smell is a reason to question a strategy, not an automatic rejection:
+
+- **Heavy first slice**: the first slice contains most of the work or risk because later slices reuse the same underlying change.
+- **Invalid intermediate state**: the system would be broken, misleading, or unable to meet its contract between slices.
+- **Duplicate authority**: an intermediate slice leaves two places responsible for the same decision or lifecycle.
+- **Same final verification**: every slice needs the same full-system check, so the split gives no earlier feedback.
+- **Verification-only slice**: a slice carries no work of its own, only checks on work from earlier slices; fold those checks into the slice whose work they verify.
 
 ## Output
 
